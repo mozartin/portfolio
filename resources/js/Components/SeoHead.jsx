@@ -1,7 +1,7 @@
 import { Head, usePage } from '@inertiajs/react';
 
 const DEFAULT_DESCRIPTION =
-    'Web developer Olena Beliavska — designing and building modern, memorable websites. Design · Code · Experience.';
+    'Web developer Olena Beliavska - designing and building modern, memorable websites. Design · Code · Experience.';
 
 const DEFAULT_IMAGE = '/images/og-card-v3.jpg';
 /**
@@ -52,7 +52,7 @@ export default function SeoHead({
             <meta head-key="og:image:height" property="og:image:height" content={String(imageHeight)} />
             <meta head-key="og:image:alt" property="og:image:alt" content={fullTitle} />
 
-            {/* Twitter / X — compact summary card (logo thumb + text) */}
+            {/* Twitter / X - compact summary card (logo thumb + text) */}
             <meta head-key="twitter:card" name="twitter:card" content={twitterCard} />
             <meta head-key="twitter:title" name="twitter:title" content={fullTitle} />
             <meta head-key="twitter:description" name="twitter:description" content={description} />

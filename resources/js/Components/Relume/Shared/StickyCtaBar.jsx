@@ -11,6 +11,11 @@ export function StickyCtaBar() {
   const { url } = usePage();
   const path = url.split("?")[0];
 
+  // Hidden on /services - that page has its own estimator CTA.
+  if (path === "/services") {
+    return null;
+  }
+
   const showWork = !(path === "/showcase" || path.startsWith("/showcase/"));
   const showTalk = path !== "/contact";
   const hasActions = showWork || showTalk;

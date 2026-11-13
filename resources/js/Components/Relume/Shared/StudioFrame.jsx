@@ -1,7 +1,7 @@
 import React from "react";
 
 /**
- * Editorial crop-mark corner — same language as the home hero.
+ * Editorial crop-mark corner - same language as the home hero.
  * @param {"lavender" | "plum" | "white"} tone
  */
 export function CropMark({ className = "", tone = "lavender" }) {
@@ -27,8 +27,8 @@ export function CropMark({ className = "", tone = "lavender" }) {
  * Image / media frame with crop marks + sharper studio radius.
  * Matches hero editorial decorations sitewide.
  *
- * @param {"dark" | "light"} tone — dark for mist sections, light for dark purple sections
- * @param {boolean} glow — soft lavender bloom behind the frame
+ * @param {"dark" | "light"} tone - dark for mist sections, light for dark purple sections
+ * @param {boolean} glow - soft lavender bloom behind the frame
  */
 export function StudioFrame({
   children,

@@ -22,7 +22,7 @@ export function Button({
   const classes = `${baseStyles} ${variants[variant]} ${className}`;
 
   if (href) {
-    // External links or target="_blank" — use a regular <a> tag
+    // External links or target="_blank" - use a regular <a> tag
     const isExternal = href.startsWith("http") || props.target === "_blank";
 
     if (isExternal) {

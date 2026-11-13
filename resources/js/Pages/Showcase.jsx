@@ -7,7 +7,7 @@ export default function Showcase() {
         <>
             <SeoHead
                 title="Work"
-                description="Selected projects by Olena Beliavska — client sites and full-stack web apps designed and built from the ground up."
+                description="Selected projects by Olena Beliavska - client sites and full-stack web apps designed and built from the ground up."
                 path="/showcase"
             />
             <ShowcasePage />

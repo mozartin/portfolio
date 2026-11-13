@@ -4,7 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 
 /**
- * Shared luxury studio atmosphere — dark purple base + soft lavender glows.
+ * Shared luxury studio atmosphere - dark purple base + soft lavender glows.
  * Keep motion very slow so it feels ambient, not decorative.
  */
 export function StudioAtmosphere({

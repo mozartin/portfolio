@@ -1,6 +1,6 @@
 import React from "react";
 
-/** Mystical crescent mark — replaces the old leaf icon sitewide. */
+/** Mystical crescent mark - replaces the old leaf icon sitewide. */
 export function CosmicMark({ className = "" }) {
   return (
     <svg

@@ -1,8 +1,8 @@
 "use client";
 
 import { Button } from "../../Shared/Button";
-import React, { useState } from "react";
-import { useForm } from "@inertiajs/react";
+import React, { useEffect, useState } from "react";
+import { useForm, usePage } from "@inertiajs/react";
 import { motion } from "framer-motion";
 import { BiEnvelope, BiUser, BiMessageDetail, BiCheck } from "react-icons/bi";
 import { useIsMobile } from "../../../../hooks/useIsMobile";
@@ -103,15 +103,38 @@ function FloatingTextarea({ id, label, value, onChange, error }) {
   );
 }
 
+function consumeStoredEstimate() {
+  if (typeof window === "undefined") return "";
+  try {
+    const estimate = sessionStorage.getItem("services-estimate") ?? "";
+    if (estimate) {
+      sessionStorage.removeItem("services-estimate");
+    }
+    return estimate;
+  } catch {
+    return "";
+  }
+}
+
 export function Contact7() {
   const [agreed, setAgreed] = useState(false);
   const m = useIsMobile();
+  const { url } = usePage();
 
   const { data, setData, post, processing, errors, reset, recentlySuccessful } = useForm({
     name: "",
     email: "",
     message: "",
   });
+
+  useEffect(() => {
+    const estimate = consumeStoredEstimate();
+    if (estimate) {
+      setData("message", estimate);
+    }
+    // Prefill when arriving from the services estimator.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [url]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -149,7 +172,7 @@ export function Contact7() {
             Let&apos;s work together
           </h1>
           <p className="mb-6 font-regular text-plum/70 md:text-md">
-            Tell me about your project or idea — let&apos;s see how I can help.
+            Tell me about your project or idea - let&apos;s see how I can help.
           </p>
           <div className="flex items-center gap-4">
             <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-purple/10 text-purple">

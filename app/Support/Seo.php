@@ -10,7 +10,7 @@ class Seo
     {
         $defaults = config('seo.default', []);
         $routeName = Route::currentRouteName();
-        // Array access — dotted route names must not go through config('a.b.c') nesting.
+        // Array access - dotted route names must not go through config('a.b.c') nesting.
         $page = $routeName ? (config('seo.pages')[$routeName] ?? null) : null;
 
         $title = $page['title'] ?? $defaults['title'] ?? config('app.name');

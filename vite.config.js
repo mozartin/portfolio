@@ -16,4 +16,8 @@ export default defineConfig({
             '@': path.resolve(__dirname, './resources/js'),
         },
     },
+    test: {
+        environment: 'node',
+        include: ['resources/js/**/*.test.js'],
+    },
 });

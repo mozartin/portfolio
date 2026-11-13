@@ -28,7 +28,7 @@ function Wordmark({ align = "left", size = "md", className = "" }) {
 
 /**
  * Cosmic mark + wordmark.
- * @param {"dark" | "light"} tone — dark for mist/nav, light for dark footers/heroes
+ * @param {"dark" | "light"} tone - dark for mist/nav, light for dark footers/heroes
  * @param {"horizontal" | "stacked"} layout
  */
 export function StudioLogo({

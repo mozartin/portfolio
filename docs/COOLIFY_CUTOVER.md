@@ -7,7 +7,7 @@ Use this after the Coolify-ready Docker image is on GitHub.
 1. Open Coolify → same server/project as **poprockavenue**.
 2. **+ New** → **Public Repository** / Dockerfile → `https://github.com/mozartin/portfolio.git`.
 3. Build pack: **Dockerfile** (root `Dockerfile`).
-4. Ports: expose **8080** (HTTP). Do **not** bind host 80/443 on the app — Coolify Traefik terminates TLS.
+4. Ports: expose **8080** (HTTP). Do **not** bind host 80/443 on the app - Coolify Traefik terminates TLS.
 5. Domains: `beliavska.com` (and `www.beliavska.com` if needed).
 6. Persistent storages:
    - Source: Coolify volume → Destination: `/var/www/html/database`
@@ -44,7 +44,7 @@ MAIL_FROM_NAME="Olena Beliavska"
    - `beliavska.com` → A → Hetzner IP
    - `www.beliavska.com` → A or CNAME as preferred
 4. Wait for propagation; confirm `dig +short beliavska.com A` matches Hetzner.
-5. Visit `https://beliavska.com` — certificate should be issued by Coolify.
+5. Visit `https://beliavska.com` - certificate should be issued by Coolify.
 6. Send a test contact form message; confirm Resend delivery.
 7. Leave Railway running ~24h for rollback, then remove the Railway service.
 

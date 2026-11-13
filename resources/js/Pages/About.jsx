@@ -7,7 +7,7 @@ export default function About() {
         <>
             <SeoHead
                 title="About"
-                description="Full-stack web developer Olena Beliavska — building modern, responsive websites and web apps from concept and design through to code and deployment."
+                description="Full-stack web developer Olena Beliavska - building modern, responsive websites and web apps from concept and design through to code and deployment."
                 path="/about"
             />
             <AboutPage />

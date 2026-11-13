@@ -13,7 +13,7 @@ const columns = [
   },
   {
     title: "Modern stack",
-    text: "React, Laravel, Tailwind, Inertia, Docker — and I'm always learning new tools to improve performance, UX, and developer experience.",
+    text: "React, Laravel, Tailwind, Inertia, Docker - and I'm always learning new tools to improve performance, UX, and developer experience.",
   },
   {
     title: "Clean architecture",

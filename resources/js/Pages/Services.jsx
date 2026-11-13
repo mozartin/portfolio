@@ -7,7 +7,7 @@ export default function Services() {
         <>
             <SeoHead
                 title="Services"
-                description="Websites and web apps for freelancers, small businesses, and custom projects — from a focused landing page to a full React + Laravel build."
+                description="Websites built from a clear base, optional modules, and a monthly hosting subscription - estimate your project and get in touch."
                 path="/services"
             />
             <ServicesPage />

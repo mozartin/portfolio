@@ -1,7 +1,7 @@
 import React from "react";
 
 /**
- * Soft fade hairline — same language as the home hero rule.
+ * Soft fade hairline - same language as the home hero rule.
  * @param {"center" | "left"} align
  */
 export function StudioRule({

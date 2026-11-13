@@ -37,4 +37,12 @@ Route::get('/showcase/poprock-avenue', function () {
     return Inertia::render('ShowcasePoprock');
 })->name('showcase.poprock');
 
+Route::get('/templates', function () {
+    return Inertia::render('Templates');
+})->name('templates');
+
+Route::get('/templates/{slug}', function (string $slug) {
+    return Inertia::render('TemplateShow', ['slug' => $slug]);
+})->name('templates.show');
+
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');

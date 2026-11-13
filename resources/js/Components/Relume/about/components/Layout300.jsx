@@ -14,7 +14,7 @@ const steps = [
   },
   {
     title: "Design with purpose",
-    text: "Interfaces based on real user behavior — responsive layouts, accessibility, and clean UX.",
+    text: "Interfaces based on real user behavior - responsive layouts, accessibility, and clean UX.",
   },
   {
     title: "Build it to last",
@@ -77,7 +77,7 @@ export function Layout300() {
               How I work
             </h2>
             <p className="text-center font-regular text-plum/70 md:text-md">
-              A clear process — from idea to production-ready app.
+              A clear process - from idea to production-ready app.
             </p>
           </motion.div>
           <motion.div

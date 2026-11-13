@@ -1,9 +1,9 @@
-# Portfolio — Olena Beliavska
+# Portfolio - Olena Beliavska
 
 Laravel 10 + Inertia.js + React + Tailwind CSS.
 
 - **Local:** Laravel Herd (`http://portfolio.test`)
-- **Production:** Coolify on Hetzner (same pattern as poprockavenue) — single Docker image, SQLite, HTTPS via Coolify Traefik
+- **Production:** Coolify on Hetzner (same pattern as poprockavenue) - single Docker image, SQLite, HTTPS via Coolify Traefik
 
 ## Local setup (Herd)
 
@@ -76,7 +76,7 @@ docker run --rm -p 8080:8080 \
 3. Point `beliavska.com` (and `www`) A/AAAA records to that IP.
 4. Confirm HTTPS, site, and contact email on Coolify.
 5. Keep Railway briefly as rollback, then delete the Railway service.
-6. Resend SPF/DKIM are usually independent of the A record — confirm they still pass.
+6. Resend SPF/DKIM are usually independent of the A record - confirm they still pass.
 
 ## Stack
 

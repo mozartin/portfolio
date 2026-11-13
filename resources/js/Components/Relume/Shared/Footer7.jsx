@@ -64,6 +64,11 @@ export function Footer7() {
                 Showcases
               </NavLink>
             </li>
+            <li>
+              <NavLink href="/templates" variant="light">
+                Templates
+              </NavLink>
+            </li>
           </ul>
         </motion.div>
         <StudioRuleWide tone="light" />

@@ -7,7 +7,7 @@ export default function Home() {
         <>
             <SeoHead
                 title="Olena Beliavska · Web Developer"
-                description="From idea to a website worth remembering. Olena Beliavska designs and builds modern, responsive websites — Design · Code · Experience."
+                description="From idea to a website worth remembering. Olena Beliavska designs and builds modern, responsive websites - Design · Code · Experience."
                 path="/"
             />
             <HomePage />

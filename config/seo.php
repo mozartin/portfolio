@@ -1,10 +1,10 @@
 <?php
 
 $siteName = env('APP_NAME', 'Olena Beliavska');
-// Large logo card (1200×630). Title/description come from meta text — not baked into the image.
-// Versioned filename (no ?v=) — Telegram often fails on query strings in og:image.
+// Large logo card (1200×630). Title/description come from meta text - not baked into the image.
+// Versioned filename (no ?v=) - Telegram often fails on query strings in og:image.
 $defaultImage = '/images/og-card-v3.jpg';
-$defaultDescription = 'Web developer Olena Beliavska — designing and building modern, memorable websites. Design · Code · Experience.';
+$defaultDescription = 'Web developer Olena Beliavska - designing and building modern, memorable websites. Design · Code · Experience.';
 
 return [
     'site_name' => $siteName,
@@ -21,21 +21,21 @@ return [
     'pages' => [
         'home' => [
             'title' => $siteName.' · Web Developer',
-            'description' => 'From idea to a website worth remembering. Olena Beliavska designs and builds modern, responsive websites — Design · Code · Experience.',
+            'description' => 'From idea to a website worth remembering. Olena Beliavska designs and builds modern, responsive websites - Design · Code · Experience.',
             'image' => $defaultImage,
             'priority' => '1.0',
             'changefreq' => 'weekly',
         ],
         'about' => [
             'title' => 'About · '.$siteName,
-            'description' => 'Full-stack web developer Olena Beliavska — building modern, responsive websites and web apps from concept and design through to code and deployment.',
+            'description' => 'Full-stack web developer Olena Beliavska - building modern, responsive websites and web apps from concept and design through to code and deployment.',
             'image' => $defaultImage,
             'priority' => '0.8',
             'changefreq' => 'monthly',
         ],
         'services' => [
             'title' => 'Services · '.$siteName,
-            'description' => 'Websites and web apps for freelancers, small businesses, and custom projects — from a focused landing page to a full React + Laravel build.',
+            'description' => 'Websites built from a clear base, optional modules, and a monthly hosting subscription - estimate your project and get in touch.',
             'image' => $defaultImage,
             'priority' => '0.8',
             'changefreq' => 'monthly',
@@ -47,23 +47,30 @@ return [
             'priority' => '0.6',
             'changefreq' => 'yearly',
         ],
+        'templates' => [
+            'title' => 'Templates · '.$siteName,
+            'description' => 'Starting points for a client site. Each template keeps its own type, color, and layout.',
+            'image' => $defaultImage,
+            'priority' => '0.7',
+            'changefreq' => 'monthly',
+        ],
         'showcase' => [
             'title' => 'Work · '.$siteName,
-            'description' => 'Selected projects by Olena Beliavska — client sites and full-stack web apps designed and built from the ground up.',
+            'description' => 'Selected projects by Olena Beliavska - client sites and full-stack web apps designed and built from the ground up.',
             'image' => $defaultImage,
             'priority' => '0.9',
             'changefreq' => 'weekly',
         ],
         'showcase.freelancehub' => [
             'title' => 'FreelanceHub · Case Study · '.$siteName,
-            'description' => 'A freelance marketplace built with React and Laravel — browse jobs, send proposals, and manage work with role-based dashboards.',
+            'description' => 'A freelance marketplace built with React and Laravel - browse jobs, send proposals, and manage work with role-based dashboards.',
             'image' => $defaultImage,
             'priority' => '0.7',
             'changefreq' => 'monthly',
         ],
         'showcase.poprock' => [
             'title' => 'Pop/Rock Avenue · Case Study · '.$siteName,
-            'description' => 'A high-energy booking site for an 8-piece cover band — dark neon UI, multilingual content, and clear calls to check availability.',
+            'description' => 'A high-energy booking site for an 8-piece cover band - dark neon UI, multilingual content, and clear calls to check availability.',
             'image' => $defaultImage,
             'priority' => '0.7',
             'changefreq' => 'monthly',

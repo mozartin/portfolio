@@ -1,13 +1,15 @@
 import React from "react";
 import { Navbar1 } from "../Shared/Navbar1";
-import { Pricing20 } from "./components/Pricing20";
+import { ServicesOffer } from "./components/ServicesOffer";
+import { ServicesEstimator } from "./components/ServicesEstimator";
 import { Footer7 } from "../Shared/Footer7";
 
 export default function Page() {
   return (
     <div>
       <Navbar1 />
-      <Pricing20 />
+      <ServicesOffer />
+      <ServicesEstimator />
       <Footer7 />
     </div>
   );

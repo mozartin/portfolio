@@ -162,6 +162,13 @@ export function Navbar1() {
               >
                 Showcases
               </NavLink>
+              <NavLink
+                href="/templates"
+                variant={linkVariant}
+                onClick={nav.closeMobileMenu}
+              >
+                Templates
+              </NavLink>
 
               <div className="mt-4 lg:ml-3 lg:mt-0">
                 <Button

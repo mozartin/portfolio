@@ -27,7 +27,7 @@ export function Header44() {
             <p className="font-regular text-white/85 md:text-md">
               I&apos;m a full-stack web developer who builds modern, responsive
               websites and web applications. I work independently and take full
-              responsibility for each project — from concept and design to code
+              responsibility for each project - from concept and design to code
               and deployment.
             </p>
             <div className="mt-6 flex flex-wrap gap-4 md:mt-8">
