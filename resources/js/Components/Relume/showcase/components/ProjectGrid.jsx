@@ -3,131 +3,135 @@
 import React, { useRef } from "react";
 import { Link } from "@inertiajs/react";
 import { motion, useInView } from "framer-motion";
-import { useIsMobile } from "../../../../hooks/useIsMobile";
 import { projects } from "../projects";
-import { StudioFrame } from "../../Shared/StudioFrame";
+import {
+  bodyTransition,
+  cardEnter,
+  cardHover,
+  cardTransition,
+  mediaTransition,
+} from "../../Shared/cardMotion";
 
-export function ProjectGrid({ canAnimate = true, onAnimationComplete }) {
+function ProjectCard({ project, stagger = 0 }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-  const m = useIsMobile();
-  const shouldAnimate = m || (canAnimate && isInView);
+  const inView = useInView(ref, {
+    once: true,
+    amount: 0.2,
+    margin: "0px 0px -8% 0px",
+  });
 
   return (
-    <section
+    <motion.article
       ref={ref}
-      id="showcase-projects"
-      className="relative overflow-hidden bg-mist px-[5%] py-16 text-plum md:py-24 lg:py-28"
+      initial={cardEnter.initial}
+      animate={inView ? cardEnter.visible : cardEnter.hidden}
+      whileHover={inView ? cardHover : undefined}
+      transition={cardTransition(inView ? stagger : 0)}
+      className="group flex flex-col overflow-hidden rounded-[14px] border border-plum/10 bg-white shadow-[0_12px_40px_-24px_rgba(15,10,26,0.35)] will-change-transform hover:shadow-[0_22px_50px_-22px_rgba(15,10,26,0.42)]"
     >
-      <div
-        className="pointer-events-none absolute inset-0"
-        aria-hidden
-        style={{
-          background:
-            "radial-gradient(ellipse 50% 35% at 50% 0%, rgba(184, 164, 214, 0.22), transparent 55%)",
-        }}
-      />
-      <div className="container relative z-10">
+      <Link href={project.href} className="block overflow-hidden">
         <motion.div
-          className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8 lg:gap-12"
-          initial={m ? false : { opacity: 0, y: 36 }}
-          animate={
-            shouldAnimate ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }
-          }
-          transition={m ? { duration: 0 } : { duration: 0.7, ease: "easeOut" }}
-          onAnimationComplete={() => {
-            if (shouldAnimate && onAnimationComplete) {
-              onAnimationComplete();
-            }
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : { opacity: 0 }}
+          transition={{
+            duration: 0.6,
+            delay: inView ? stagger + 0.08 : 0,
+            ease: [0.16, 1, 0.3, 1],
           }}
+          className="flex items-center gap-2 border-b border-plum/10 bg-mist/60 px-3.5 py-2.5"
         >
-          {projects.map((project, index) => (
-            <motion.article
-              key={project.slug}
-              initial={m ? false : { opacity: 0, y: 28 }}
-              animate={
-                shouldAnimate ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }
-              }
-              transition={
-                m
-                  ? { duration: 0 }
-                  : {
-                      duration: 0.55,
-                      delay: 0.08 * index,
-                      ease: "easeOut",
-                    }
-              }
-              className="group flex flex-col"
-            >
-              <StudioFrame tone="dark" className="transition-shadow duration-300 group-hover:shadow-lg">
-                <Link href={project.href} className="block bg-mist">
-                  <div className="flex items-center gap-2 border-b border-plum/5 bg-gray-100 px-4 py-3">
-                    <div className="flex gap-1.5">
-                      <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
-                    </div>
-                    <div className="mx-3 flex-1">
-                      <div className="rounded-[4px] bg-white px-3 py-1 text-center font-regular text-xs text-gray-500">
-                        {project.liveLabel}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="relative aspect-[16/10] overflow-hidden bg-plum/5">
-                    <img
-                      src={project.cover}
-                      alt={project.coverAlt}
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                </Link>
-              </StudioFrame>
-
-              <div className="mt-6 flex flex-1 flex-col">
-                <p className="mb-2 font-regular text-sm italic text-purple">
-                  {project.eyebrow}
-                </p>
-                <h2 className="mb-3 font-heading text-3xl font-bold md:text-4xl">
-                  <Link
-                    href={project.href}
-                    className="transition-colors hover:text-purple"
-                  >
-                    {project.title}
-                  </Link>
-                </h2>
-                <p className="mb-5 flex-1 font-regular text-plum/70 leading-relaxed">
-                  {project.summary}
-                </p>
-                <div className="mb-5 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-[8px] bg-lavender/30 px-3 py-1 font-regular text-xs text-plum/80"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap items-center gap-4">
-                  <Link
-                    href={project.href}
-                    className="font-regular text-sm font-semibold text-purple underline-offset-4 transition-opacity hover:underline"
-                  >
-                    Case study
-                  </Link>
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-regular text-sm text-plum/60 underline-offset-4 transition-colors hover:text-plum hover:underline"
-                  >
-                    Live site ↗
-                  </a>
-                </div>
-              </div>
-            </motion.article>
-          ))}
+          <div className="flex gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-red-400" />
+            <span className="h-2 w-2 rounded-full bg-yellow-400" />
+            <span className="h-2 w-2 rounded-full bg-green-400" />
+          </div>
+          <div className="mx-2 flex-1">
+            <div className="rounded-[4px] border border-plum/10 bg-white px-2.5 py-0.5 text-center font-regular text-[11px] text-plum/50">
+              {project.liveLabel}
+            </div>
+          </div>
         </motion.div>
+        <div className="relative aspect-[16/10] overflow-hidden bg-plum/5">
+          <motion.img
+            src={project.cover}
+            alt={project.coverAlt}
+            initial={{ scale: 1.12, y: 12 }}
+            animate={
+              inView ? { scale: 1, y: 0 } : { scale: 1.12, y: 12 }
+            }
+            transition={mediaTransition(inView ? stagger : 0)}
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          />
+        </div>
+      </Link>
+
+      <motion.div
+        className="flex flex-1 flex-col px-5 pb-5 pt-4 md:px-6 md:pb-6 md:pt-5"
+        initial={{ opacity: 0, y: 18 }}
+        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+        transition={bodyTransition(inView ? stagger : 0)}
+      >
+        <p className="mb-1.5 font-regular text-xs italic text-purple md:text-sm">
+          {project.eyebrow}
+        </p>
+        <h2 className="mb-2 font-heading text-2xl font-bold md:text-3xl">
+          <Link
+            href={project.href}
+            className="transition-colors hover:text-purple"
+          >
+            {project.title}
+          </Link>
+        </h2>
+        <p className="mb-4 flex-1 font-regular text-sm leading-relaxed text-plum/70">
+          {project.summary}
+        </p>
+        <div className="mb-4 flex flex-wrap gap-1.5">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-[6px] bg-lavender/25 px-2.5 py-0.5 font-regular text-[11px] text-plum/75"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
+          <Link
+            href={project.href}
+            className="font-regular text-sm font-semibold text-purple underline-offset-4 transition-opacity hover:underline"
+          >
+            Case study
+          </Link>
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-regular text-sm text-plum/55 underline-offset-4 transition-colors hover:text-plum hover:underline"
+          >
+            Live site ↗
+          </a>
+        </div>
+      </motion.div>
+    </motion.article>
+  );
+}
+
+export function ProjectGrid() {
+  return (
+    <section
+      id="showcase-projects"
+      className="relative overflow-hidden bg-mist px-[5%] pb-16 pt-10 text-plum md:pb-24 md:pt-12 lg:pb-28"
+    >
+      <div className="container relative z-10">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
+          {projects.map((project, index) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              stagger={(index % 2) * 0.16 + Math.floor(index / 2) * 0.1}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -95,7 +95,7 @@ export function ShowcaseGallery({ canAnimate = true, onAnimationComplete }) {
 
         {/* Screenshot display */}
         <motion.div
-          className="relative max-w-5xl mx-auto"
+          className="relative mx-auto max-w-3xl"
           initial={m ? false : { opacity: 0, y: 30 }}
           animate={
             shouldAnimate ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }

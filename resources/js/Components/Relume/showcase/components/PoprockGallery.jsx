@@ -92,7 +92,7 @@ export function PoprockGallery({ canAnimate = true, onAnimationComplete }) {
         </motion.div>
 
         <motion.div
-          className="relative mx-auto max-w-5xl"
+          className="relative mx-auto max-w-3xl"
           initial={m ? false : { opacity: 0, y: 30 }}
           animate={
             shouldAnimate ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }

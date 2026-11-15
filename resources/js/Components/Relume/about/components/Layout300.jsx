@@ -104,8 +104,8 @@ export function Layout300() {
           </motion.div>
           <motion.div
             className="mt-12 flex w-full flex-wrap items-center justify-center gap-4 md:mt-18 lg:mt-20"
-            initial={m ? false : { opacity: 0, y: 20 }}
-            animate={shouldAnimate ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            initial={m ? false : { y: 20 }}
+            animate={shouldAnimate ? { y: 0 } : { y: 20 }}
             transition={m ? { duration: 0 } : { duration: 0.5, delay: 0.7, ease: "easeOut" }}
           >
             <Button variant="primary-light" href="/showcase">

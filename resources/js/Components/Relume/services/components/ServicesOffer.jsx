@@ -75,14 +75,6 @@ function BaseAndBundles() {
       id="services"
       className="relative overflow-hidden bg-mist px-[5%] py-16 text-plum md:py-24 lg:py-28"
     >
-      <div
-        className="pointer-events-none absolute inset-0"
-        aria-hidden
-        style={{
-          background:
-            "radial-gradient(ellipse 45% 35% at 90% 10%, rgba(184, 164, 214, 0.22), transparent 55%)",
-        }}
-      />
       <div className="container relative z-10">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <motion.div
@@ -168,11 +160,7 @@ function AddOnsGlance() {
     <section
       ref={ref}
       id="add-ons"
-      className="relative overflow-hidden px-[5%] py-16 text-plum md:py-24"
-      style={{
-        background:
-          "linear-gradient(180deg, #F3F0F6 0%, #E8E1F0 100%)",
-      }}
+      className="relative overflow-hidden bg-mist px-[5%] py-16 text-plum md:py-24"
     >
       <div className="container relative z-10">
         <motion.div

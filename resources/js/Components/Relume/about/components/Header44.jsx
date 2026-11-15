@@ -4,19 +4,31 @@ import { Button } from "../../Shared/Button";
 import { StudioAtmosphere } from "../../Shared/StudioAtmosphere";
 import { StudioFrame } from "../../Shared/StudioFrame";
 import { StudioRule } from "../../Shared/StudioRule";
-import React from "react";
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+
+const ease = [0.22, 1, 0.36, 1];
 
 export function Header44() {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.25 });
+
   return (
     <section
+      ref={ref}
       id="about-header"
-      className="relative overflow-hidden px-[5%] py-16 text-white md:py-24 lg:py-28"
+      className="relative overflow-hidden px-[5%] pb-16 pt-28 text-white md:pb-24 md:pt-32 lg:pb-28 lg:pt-36"
     >
       <StudioAtmosphere intensity="default" />
 
       <div className="container relative z-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="w-full max-w-lg">
+          <motion.div
+            className="w-full max-w-lg"
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.5, ease }}
+          >
             <StudioRule align="left" className="mb-6" />
             <p className="mb-3 font-regular italic text-lavender md:mb-4">
               Developer
@@ -36,19 +48,25 @@ export function Header44() {
                 Contact
               </Button>
             </div>
-          </div>
+          </motion.div>
 
-          <StudioFrame
-            tone="light"
-            glow
-            className="mx-auto w-full max-w-xl lg:max-w-none"
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            transition={{ duration: 0.55, delay: inView ? 0.1 : 0, ease }}
           >
-            <img
-              src="/images/about/portrait-laptop-work.jpg"
-              alt="Olena Beliavska working at a laptop"
-              className="aspect-[16/10] w-full object-cover object-center"
-            />
-          </StudioFrame>
+            <StudioFrame
+              tone="light"
+              glow
+              className="mx-auto w-full max-w-xl lg:max-w-none"
+            >
+              <img
+                src="/images/about/portrait-laptop-work.jpg"
+                alt="Olena Beliavska working at a laptop"
+                className="aspect-[16/10] w-full object-cover object-center"
+              />
+            </StudioFrame>
+          </motion.div>
         </div>
       </div>
     </section>

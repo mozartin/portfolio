@@ -37,6 +37,14 @@ Route::get('/showcase/poprock-avenue', function () {
     return Inertia::render('ShowcasePoprock');
 })->name('showcase.poprock');
 
+Route::get('/showcase/beauty-mango', function () {
+    return Inertia::render('ShowcaseBeautyMango');
+})->name('showcase.beautymango');
+
+Route::get('/showcase/pampam-workshop', function () {
+    return Inertia::render('ShowcasePamPam');
+})->name('showcase.pampam');
+
 Route::get('/templates', function () {
     return Inertia::render('Templates');
 })->name('templates');

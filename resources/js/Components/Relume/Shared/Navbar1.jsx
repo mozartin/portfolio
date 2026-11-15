@@ -2,9 +2,10 @@
 
 import { useMediaQuery } from "@relume_io/relume-ui";
 import { Button } from "./Button";
+import { NavDropdown } from "./NavDropdown";
 import { NavLink } from "./NavLink";
-import { StickyCtaBar } from "./StickyCtaBar";
 import { StudioLogo } from "./StudioLogo";
+
 import { motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import { Link, usePage } from "@inertiajs/react";
@@ -34,6 +35,7 @@ export function Navbar1() {
   const { url } = usePage();
   const path = url.split("?")[0];
   const isHome = path === "/";
+  const hasDarkHero = isHome || path === "/about";
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -45,7 +47,7 @@ export function Navbar1() {
 
   // Over dark hero: transparent light nav until scroll / menu open
   const overHero =
-    isHome && !scrolled && !nav.isMobileMenuOpen;
+    hasDarkHero && !scrolled && !nav.isMobileMenuOpen;
   const linkVariant = overHero ? "light" : "default";
   const logoTone = overHero ? "light" : "dark";
 
@@ -56,7 +58,7 @@ export function Navbar1() {
         className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-300 ${
           overHero
             ? "border-b border-transparent bg-transparent"
-            : "border-b border-plum/5 bg-mist/85 backdrop-blur-2xl"
+            : "border-b border-plum/10 bg-[#FFFBFE]"
         }`}
       >
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-[5%] lg:min-h-18">
@@ -130,7 +132,7 @@ export function Navbar1() {
             className={`absolute left-0 top-full w-full overflow-hidden border-b backdrop-blur-xl lg:static lg:flex lg:w-auto lg:items-center lg:gap-1 lg:overflow-visible lg:border-0 lg:bg-transparent lg:backdrop-blur-none lg:[--height-closed:auto] lg:[--height-open:auto] ${
               overHero
                 ? "border-white/10 bg-[#140c24]/95"
-                : "border-plum/5 bg-mist/95"
+                : "border-plum/10 bg-[#FFFBFE]"
             }`}
           >
             <div className="flex flex-col px-[5%] pb-6 pt-2 lg:flex-row lg:items-center lg:gap-1 lg:p-0">
@@ -155,20 +157,15 @@ export function Navbar1() {
               >
                 Services
               </NavLink>
-              <NavLink
-                href="/showcase"
+              <NavDropdown
+                label="Work"
                 variant={linkVariant}
-                onClick={nav.closeMobileMenu}
-              >
-                Showcases
-              </NavLink>
-              <NavLink
-                href="/templates"
-                variant={linkVariant}
-                onClick={nav.closeMobileMenu}
-              >
-                Templates
-              </NavLink>
+                onNavigate={nav.closeMobileMenu}
+                items={[
+                  { label: "Showcases", href: "/showcase" },
+                  { label: "Templates", href: "/templates" },
+                ]}
+              />
 
               <div className="mt-4 lg:ml-3 lg:mt-0">
                 <Button
@@ -185,10 +182,8 @@ export function Navbar1() {
         </div>
       </section>
 
-      {/* Offset content under fixed nav on non-home pages */}
-      {!isHome && <div className="h-16 md:h-18" aria-hidden />}
-
-      <StickyCtaBar />
+      {/* Offset under fixed nav - skip on pages with full-bleed dark hero */}
+      {!hasDarkHero && <div className="h-16 bg-mist md:h-18" aria-hidden />}
     </>
   );
 }

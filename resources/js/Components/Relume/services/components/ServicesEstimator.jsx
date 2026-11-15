@@ -308,11 +308,7 @@ export function ServicesEstimator() {
   return (
     <section
       id="estimator"
-      className="relative overflow-hidden px-[5%] py-16 text-plum md:py-24 lg:py-28"
-      style={{
-        background:
-          "linear-gradient(180deg, #E8E1F0 0%, #F3F0F6 45%, #F3F0F6 100%)",
-      }}
+      className="relative overflow-hidden bg-mist px-[5%] py-16 text-plum md:py-24 lg:py-28"
     >
       <div className="container relative z-10 mx-auto max-w-3xl">
         <motion.div
@@ -968,7 +964,7 @@ export function ServicesEstimator() {
                 {t("quiz.back")}
               </Button>
               <Button
-                variant="primary-light"
+                variant="secondary-light"
                 onClick={goNext}
                 disabled={!canContinue()}
                 className={!canContinue() ? "opacity-40" : ""}

@@ -75,5 +75,21 @@ return [
             'priority' => '0.7',
             'changefreq' => 'monthly',
         ],
+        'showcase.beautymango' => [
+            'title' => 'Beauty Mango · Case Study · '.$siteName,
+            'description' => 'A premium multilingual site for a Rotterdam laser studio - editorial brand UI, Filament CMS, Altegio booking, and an OpenAI Ask assistant.',
+            'image' => '/images/showcase/beautymango-hero.jpg',
+            'priority' => '0.7',
+            'changefreq' => 'monthly',
+        ],
+        'showcase.pampam' => [
+            'title' => 'PamPam Workshop · Case Study · '.$siteName,
+            'description' => 'An artisan storefront for hand-carved wooden jewelry - light and dark themes, faceted shop filters, Filament CMS, and Etsy-integrated checkout.',
+            'image' => '/images/showcase/pampam-hero-light.jpg',
+            'priority' => '0.7',
+            'changefreq' => 'monthly',
+        ],
     ],
 ];
+
+
