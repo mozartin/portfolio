@@ -50,12 +50,12 @@ export default function Templates() {
 
       <section className="relative overflow-hidden bg-mist px-[5%] pb-16 pt-10 text-plum md:pb-24 md:pt-12 lg:pb-28">
         <div className="container relative z-10">
-          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 md:gap-7 lg:grid-cols-3">
             {templates.map((template, index) => (
               <TemplateCard
                 key={template.slug}
                 template={template}
-                stagger={(index % 2) * 0.16 + Math.floor(index / 2) * 0.1}
+                stagger={(index % 3) * 0.16 + Math.floor(index / 3) * 0.1}
               />
             ))}
           </div>

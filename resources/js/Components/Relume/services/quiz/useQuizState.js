@@ -111,17 +111,8 @@ export function useQuizState() {
   }, []);
 
   const setDesign = useCallback((design) => {
-    setState((s) => ({
-      ...s,
-      design,
-      templateId: design === "scratch" ? null : s.templateId,
-    }));
+    setState((s) => ({ ...s, design }));
     trackQuiz("option_select", { field: "design", value: design });
-  }, []);
-
-  const setTemplate = useCallback((templateId) => {
-    setState((s) => ({ ...s, templateId, design: "template" }));
-    trackQuiz("option_select", { field: "template", value: templateId });
   }, []);
 
   const setModuleQty = useCallback((id, qty, { autoDeps = true } = {}) => {
@@ -207,7 +198,6 @@ export function useQuizState() {
     selectType,
     setTypeAnswer,
     setDesign,
-    setTemplate,
     setModuleQty,
     addModuleWithDeps,
     undoNotice,

@@ -38,20 +38,14 @@ const STEPS = [
   { id: "plan", labelKey: "step.plan.title" },
 ];
 
-function TemplatePickCard({ template, selected, onSelect }) {
+function TemplateExampleCard({ template }) {
   const [touring, setTouring] = useState(false);
 
   return (
-    <button
-      type="button"
-      onClick={onSelect}
+    <div
       onMouseEnter={() => setTouring(true)}
       onMouseLeave={() => setTouring(false)}
-      className={`overflow-hidden border text-left transition-all ${
-        selected
-          ? "border-purple shadow-[0_0_0_1px_rgba(107,79,148,0.35)]"
-          : "border-plum/10 hover:border-lavender/60"
-      }`}
+      className="overflow-hidden border border-plum/10 text-left"
     >
       <TemplatePickerThumb template={template} touring={touring} />
       <div className="px-3 py-2.5">
@@ -60,7 +54,7 @@ function TemplatePickCard({ template, selected, onSelect }) {
           {template.blurb}
         </p>
       </div>
-    </button>
+    </div>
   );
 }
 
@@ -254,6 +248,8 @@ export function ServicesEstimator() {
   const [helperOpen, setHelperOpen] = useState(false);
   const step = state.step ?? 0;
 
+  const exampleTemplates = useMemo(() => templates.slice(0, 2), []);
+
   useEffect(() => {
     trackQuiz("step_view", { step });
   }, [step]);
@@ -272,8 +268,7 @@ export function ServicesEstimator() {
       return true;
     }
     if (step === 2) {
-      if (state.design === "template") return Boolean(state.templateId);
-      return state.design === "scratch";
+      return state.design === "template" || state.design === "scratch";
     }
     return true;
   };
@@ -645,44 +640,108 @@ export function ServicesEstimator() {
                     subtitle={t("step.design.subtitle")}
                   >
                     <div className="grid gap-2">
-                      {designOptions.map((opt) => (
-                        <OptionButton
-                          key={opt.id}
-                          compact
-                          title={t(opt.labelKey)}
-                          detail={t(opt.blurbKey)}
-                          price={
-                            opt.price === 0
-                              ? "included"
-                              : `+${formatEuro(opt.price)}`
-                          }
-                          selected={state.design === opt.id}
-                          onClick={() => quiz.setDesign(opt.id)}
-                        />
-                      ))}
-                    </div>
+                      {(() => {
+                        const templateOpt = designOptions.find(
+                          (opt) => opt.id === "template",
+                        );
+                        const scratchOpt = designOptions.find(
+                          (opt) => opt.id === "scratch",
+                        );
+                        const templateSelected = state.design === "template";
+                        const scratchSelected = state.design === "scratch";
 
-                    {state.design === "template" ? (
-                      <div className="mt-6">
-                        <p className="mb-3 font-heading text-xs font-bold tracking-[0.16em] text-plum/40 uppercase">
-                          {t("design.pickTemplate")}
-                        </p>
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                          {templates.map((tpl) => (
-                            <TemplatePickCard
-                              key={tpl.id}
-                              template={tpl}
-                              selected={state.templateId === tpl.id}
-                              onSelect={() => quiz.setTemplate(tpl.id)}
+                        return (
+                          <>
+                            <div
+                              className={`border transition-all duration-200 ${
+                                templateSelected
+                                  ? "border-purple bg-white shadow-[0_0_0_1px_rgba(107,79,148,0.35)]"
+                                  : "border-plum/10 bg-white/70 hover:border-lavender/60"
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-3 px-3 py-2.5">
+                                <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+                                  <button
+                                    type="button"
+                                    onClick={() => quiz.setDesign("template")}
+                                    aria-pressed={templateSelected}
+                                    className="min-w-0 text-left"
+                                  >
+                                    <p className="font-heading text-sm font-bold md:text-base">
+                                      {t(templateOpt.labelKey)}
+                                    </p>
+                                    <p className="mt-0.5 font-regular text-xs text-plum/60">
+                                      {t(templateOpt.blurbKey)}
+                                    </p>
+                                  </button>
+                                  <a
+                                    href="/templates"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={() => quiz.setDesign("template")}
+                                    className="shrink-0 self-start border border-purple/25 bg-purple/5 px-3 py-2 font-heading text-xs font-bold leading-snug text-purple transition-colors hover:border-purple/50 hover:bg-purple/10 sm:self-center"
+                                  >
+                                    {t("design.exploreAll")}
+                                  </a>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => quiz.setDesign("template")}
+                                  aria-pressed={templateSelected}
+                                  className="flex shrink-0 items-center gap-2.5"
+                                >
+                                  <span className="font-heading text-sm font-bold text-purple">
+                                    included
+                                  </span>
+                                  <span
+                                    className={`flex size-4 items-center justify-center rounded-full border ${
+                                      templateSelected
+                                        ? "border-purple bg-purple text-white"
+                                        : "border-plum/20"
+                                    }`}
+                                  >
+                                    {templateSelected ? (
+                                      <BiCheck className="size-3" />
+                                    ) : null}
+                                  </span>
+                                </button>
+                              </div>
+                            </div>
+
+                            {templateSelected ? (
+                              <div className="px-0.5 pb-2 pt-3">
+                                <p className="mb-3 font-heading text-xs font-bold tracking-[0.16em] text-plum/40 uppercase">
+                                  {t("design.examples")}
+                                </p>
+                                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                  {exampleTemplates.map((tpl) => (
+                                    <TemplateExampleCard
+                                      key={tpl.id}
+                                      template={tpl}
+                                    />
+                                  ))}
+                                </div>
+                              </div>
+                            ) : null}
+
+                            <OptionButton
+                              compact
+                              title={t(scratchOpt.labelKey)}
+                              detail={t(scratchOpt.blurbKey)}
+                              price={`+${formatEuro(scratchOpt.price)}`}
+                              selected={scratchSelected}
+                              onClick={() => quiz.setDesign("scratch")}
                             />
-                          ))}
-                        </div>
-                      </div>
-                    ) : (
-                      <p className="mt-6 font-regular text-sm text-plum/65">
-                        {t("design.scratchNote")}
-                      </p>
-                    )}
+
+                            {scratchSelected ? (
+                              <p className="px-0.5 pt-2 font-regular text-sm text-plum/65">
+                                {t("design.scratchNote")}
+                              </p>
+                            ) : null}
+                          </>
+                        );
+                      })()}
+                    </div>
                   </StepShell>
                 )}
 

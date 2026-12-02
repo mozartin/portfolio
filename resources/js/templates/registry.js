@@ -5,6 +5,55 @@
  */
 export const templates = [
     {
+        slug: 'clara',
+        name: 'Clara',
+        blurb: 'Modern dental clinic. Smile Studio with before/after, whitening shade guide, and treatment finder.',
+        previewColor: '#EEF6FB',
+        load: () => import('./clara'),
+    },
+    {
+        slug: 'butter-bean',
+        name: 'Butter & Bean',
+        blurb: 'Specialty café & bakery. Cursor-follow menu, breakfast builder receipt, loyalty stamps, fresh ticker.',
+        previewColor: '#FFF8EC',
+        load: () => import('./butter-bean'),
+    },
+    {
+        slug: 'lumen',
+        name: 'Lumen',
+        blurb: 'Monochrome editorial photographer portfolio. Darkroom develops, film-strip reel, contact-sheet lightbox.',
+        previewColor: '#FAFAFA',
+        load: () => import('./lumen'),
+    },
+    {
+        slug: 'bloom',
+        name: 'Bloom',
+        blurb: 'Soft glossy jelly luxury nail atelier. Live Nail Art Builder on tip swatches.',
+        previewColor: '#FFF6F1',
+        load: () => import('./bloom'),
+    },
+    {
+        slug: 'stille',
+        name: 'Stille',
+        blurb: 'Calm psychologist practice. Breathing circle, inner weather, dawn-to-daylight scroll.',
+        previewColor: '#F4EFE8',
+        load: () => import('./stille'),
+    },
+    {
+        slug: 'brass-blade',
+        name: 'Brass & Blade',
+        blurb: 'Dark vintage-modern barbershop. Find-your-cut picker, before/after slider, brass ticket booking.',
+        previewColor: '#0E0E0E',
+        load: () => import('./brass-blade'),
+    },
+    {
+        slug: 'sol',
+        name: 'Sól',
+        blurb: 'Yoga & pilates studio. Sun-path scroll, sunrise-to-moon timetable, warm earthy minimalism.',
+        previewColor: '#FBF5EC',
+        load: () => import('./sol'),
+    },
+    {
         slug: 'maison-olive',
         name: 'Maison Olive',
         blurb: 'Warm bistro serif on cream paper. A neighbourhood table.',
@@ -17,6 +66,13 @@ export const templates = [
         blurb: 'After-dark auto atelier. Signal yellow on midnight black.',
         previewColor: '#0b0b0c',
         load: () => import('./nightshift'),
+    },
+    {
+        slug: 'inkwell',
+        name: 'Inkwell',
+        blurb: 'Dark artistic tattoo studio. Ink-wipe reveals, flash-sheet stickers, placement picker, style-filtered portfolios.',
+        previewColor: '#0C0C0C',
+        load: () => import('./inkwell'),
     },
 ];
 

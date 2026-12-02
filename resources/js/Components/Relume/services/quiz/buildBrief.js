@@ -1,4 +1,4 @@
-import { formatEuro, getModule, siteTypes, designOptions, aboutSizes, shopProductTiers, planPresets, subscriptionHours, subscriptionReports, subscriptionResponse, templates } from "./quiz.config";
+import { formatEuro, getModule, siteTypes, designOptions, aboutSizes, shopProductTiers, planPresets, subscriptionHours, subscriptionReports, subscriptionResponse } from "./quiz.config";
 import { computeEstimate } from "./computeEstimate";
 import { translate } from "./i18n";
 
@@ -38,10 +38,6 @@ export function buildEstimateBrief(state, lang = "en") {
   }
 
   lines.push(`Design: ${design ? t(design.labelKey) : state.design}`);
-  if (state.design === "template" && state.templateId) {
-    const picked = templates.find((tpl) => tpl.id === state.templateId);
-    lines.push(`Template: ${picked?.name ?? state.templateId}`);
-  }
 
   const locked = estimate.locked;
   const lockedIds = Object.keys(locked).filter((id) => locked[id] > 0);

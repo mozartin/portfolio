@@ -390,7 +390,6 @@ export function createInitialState() {
     type: null,
     typeAnswers: {},
     design: "template",
-    templateId: null,
     modules: {},
     plan: {
       preset: "essential",

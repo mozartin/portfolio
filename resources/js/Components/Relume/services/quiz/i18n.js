@@ -75,7 +75,8 @@ const en = {
   "design.scratch.label": "Design from scratch",
   "design.scratch.blurb":
     "Brief required. Concept, home, then other pages. About 4-6 weeks.",
-  "design.pickTemplate": "Pick a template",
+  "design.examples": "Examples",
+  "design.exploreAll": "Explore all templates",
   "design.scratchNote":
     "Work starts after a filled brief. Concept (1 revision round), home page (2), other pages (1). Extra rounds are hourly.",
 
@@ -273,7 +274,8 @@ const ru = {
   "design.scratch.label": "Дизайн с нуля",
   "design.scratch.blurb":
     "Нужен бриф. Концепция, главная, затем остальные страницы. Около 4-6 недель.",
-  "design.pickTemplate": "Выберите шаблон",
+  "design.examples": "Примеры",
+  "design.exploreAll": "Смотреть все шаблоны",
   "design.scratchNote":
     "Старт после заполненного брифа. Концепция (1 круг), главная (2), остальные (1). Доп. круги - по часам.",
 

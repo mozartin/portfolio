@@ -1,5 +1,15 @@
 import { Head } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
+import {
+    ArrowDown,
+    ArrowLeftRight,
+    ArrowUpRight,
+    CalendarClock,
+    ChevronDown,
+    ExternalLink,
+    Send,
+    Wrench,
+} from 'lucide-react';
 import { content } from './content';
 import './styles.css';
 
@@ -91,7 +101,8 @@ export default function NightshiftTemplate() {
                             ))}
                         </nav>
                         <a className="tpl-ns-btn tpl-ns-btn-signal" href="#booking">
-                            {content.book}
+                            <CalendarClock size={16} strokeWidth={2} aria-hidden />
+                            <span>{content.book}</span>
                         </a>
                     </header>
 
@@ -110,10 +121,12 @@ export default function NightshiftTemplate() {
                         </p>
                         <div className="tpl-ns-actions">
                             <a className="tpl-ns-btn tpl-ns-btn-signal" href="#quote">
-                                {content.hero.primary}
+                                <Wrench size={16} strokeWidth={2} aria-hidden />
+                                <span>{content.hero.primary}</span>
                             </a>
                             <a className="tpl-ns-btn tpl-ns-btn-ghost" href="#services">
-                                {content.hero.secondary}
+                                <span>{content.hero.secondary}</span>
+                                <ArrowDown size={16} strokeWidth={2} aria-hidden />
                             </a>
                         </div>
                     </div>
@@ -134,7 +147,10 @@ export default function NightshiftTemplate() {
                                     />
                                 ))}
                             </div>
-                            <p className="tpl-ns-mono muted">{content.hero.scroll}</p>
+                            <p className="tpl-ns-mono muted tpl-ns-scroll-hint">
+                                <span>{content.hero.scroll}</span>
+                                <ChevronDown size={14} strokeWidth={2} />
+                            </p>
                         </div>
                     </div>
                 </section>
@@ -179,7 +195,7 @@ export default function NightshiftTemplate() {
                                     </span>
                                     <span className="tpl-ns-mono price">{item.price}</span>
                                     <span className="tpl-ns-arrow" aria-hidden>
-                                        ↗
+                                        <ArrowUpRight size={22} strokeWidth={1.75} />
                                     </span>
                                 </button>
                             </li>
@@ -233,7 +249,7 @@ export default function NightshiftTemplate() {
                                     setDragging(true);
                                 }}
                             >
-                                ←  →
+                                <ArrowLeftRight size={18} strokeWidth={2.25} />
                             </button>
                         </div>
                     </div>
@@ -334,7 +350,8 @@ export default function NightshiftTemplate() {
                             ))}
                         </p>
                         <a className="tpl-ns-btn tpl-ns-btn-ink" href="#booking">
-                            {content.quote.cta}
+                            <span>{content.quote.cta}</span>
+                            <ArrowUpRight size={16} strokeWidth={2} aria-hidden />
                         </a>
                         <p className="tpl-ns-summary-note">
                             {content.quote.summaryNote.map((line) => (
@@ -467,7 +484,8 @@ export default function NightshiftTemplate() {
                             />
                         </label>
                         <button type="submit" className="tpl-ns-btn tpl-ns-btn-ink">
-                            {content.booking.cta}
+                            <span>{content.booking.cta}</span>
+                            <Send size={16} strokeWidth={2} aria-hidden />
                         </button>
                         <p>{content.booking.note}</p>
                     </form>
@@ -503,9 +521,14 @@ export default function NightshiftTemplate() {
                         </div>
                         <div>
                             <p className="tpl-ns-mono signal">{content.footer.socialLabel}</p>
-                            <p>
-                                {content.footer.social.map((line) => (
-                                    <span key={line}>{line}</span>
+                            <p className="tpl-ns-footer-social">
+                                {content.footer.social.map((item) => (
+                                    <a key={item.label} href={item.href}>
+                                        <span>{item.label}</span>
+                                        {item.href.startsWith('mailto:') ? null : (
+                                            <ExternalLink size={12} strokeWidth={2} aria-hidden />
+                                        )}
+                                    </a>
                                 ))}
                             </p>
                         </div>
