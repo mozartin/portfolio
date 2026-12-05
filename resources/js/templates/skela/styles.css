@@ -437,6 +437,11 @@
     gap: 16px;
     min-width: 0;
     margin-left: auto;
+    transition: gap 360ms var(--ease);
+}
+
+.tpl-skela-header.is-scrolled .tpl-skela-header-right {
+    gap: 0;
 }
 
 .tpl-skela-header-contact {
@@ -493,8 +498,10 @@
     opacity: 0;
     max-height: 0;
     margin: 0;
+    padding: 0;
     overflow: hidden;
     pointer-events: none;
+    visibility: hidden;
 }
 
 .tpl-skela-header-bar {
@@ -503,6 +510,22 @@
     justify-content: flex-end;
     gap: clamp(16px, 2vw, 28px);
     min-width: 0;
+}
+
+.tpl-skela-header.is-scrolled .tpl-skela-header-bar {
+    align-items: center;
+}
+
+.tpl-skela-header.is-scrolled .tpl-skela-nav > a,
+.tpl-skela-header.is-scrolled .tpl-skela-nav-trigger,
+.tpl-skela-header.is-scrolled a.tpl-skela-nav-trigger {
+    padding-block: 6px;
+}
+
+.tpl-skela-header.is-scrolled .tpl-skela-header-cta,
+.tpl-skela-header.is-scrolled a.tpl-skela-header-cta {
+    min-height: 40px;
+    padding: 8px 16px;
 }
 
 .tpl-skela-logo-plate {
