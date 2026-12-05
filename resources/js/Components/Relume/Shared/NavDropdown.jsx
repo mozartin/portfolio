@@ -65,26 +65,24 @@ export function NavDropdown({
     };
   }, [open]);
 
-  const triggerActive = isLight
-    ? "text-white font-medium underline decoration-lavender/70 underline-offset-[6px] decoration-2"
-    : "text-plum font-medium underline decoration-purple underline-offset-[6px] decoration-2";
-
-  const triggerInactive = isLight
-    ? "text-white/75 hover:text-white"
-    : "text-plum/70 hover:text-plum";
+  const idle = isLight
+    ? "text-white/90 hover:text-white"
+    : "text-plum hover:text-purple";
+  const active = isLight ? "text-white" : "text-plum";
+  const rule = isLight ? "bg-lavender" : "bg-purple";
 
   const panelClass = isLight
     ? "border-white/10 bg-[#140c24]/95"
     : "border-plum/10 bg-white";
 
   const itemBase =
-    "block rounded-[6px] px-3 py-2 font-regular text-sm transition-colors";
+    "block rounded-[6px] px-3 py-2.5 font-heading text-[0.72rem] uppercase tracking-[0.14em] transition-colors";
   const itemIdle = isLight
-    ? "text-white/75 hover:bg-white/10 hover:text-white"
-    : "text-plum/70 hover:bg-mist hover:text-plum";
+    ? "text-white/90 hover:bg-white/10 hover:text-white"
+    : "text-plum hover:bg-mist hover:text-purple";
   const itemOn = isLight
-    ? "bg-white/10 font-medium text-white"
-    : "bg-mist font-medium text-plum";
+    ? "bg-white/10 text-white"
+    : "bg-mist text-plum";
 
   return (
     <div
@@ -99,16 +97,28 @@ export function NavDropdown({
         aria-haspopup="menu"
         onClick={() => setOpen((prev) => !prev)}
         className={`
-          flex w-full items-center justify-center gap-1.5 px-3 py-2.5 text-center
-          font-regular text-base transition-colors duration-300 ease-out lg:w-auto
-          ${isActive || open ? triggerActive : triggerInactive}
+          group relative mx-1 flex w-full items-center justify-center gap-1.5 px-2.5 py-3 text-center
+          font-heading text-[0.75rem] font-normal uppercase tracking-[0.16em]
+          transition-colors duration-300 ease-out lg:w-auto
+          ${isActive || open ? active : idle}
         `}
       >
-        {label}
+        <span className="relative inline-block">
+          {label}
+          <span
+            aria-hidden
+            className={`
+              pointer-events-none absolute -bottom-1.5 left-1/2 h-px w-[118%] -translate-x-1/2
+              origin-center transition-transform duration-300 ease-out
+              ${rule}
+              ${isActive || open ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}
+            `}
+          />
+        </span>
         <svg
           viewBox="0 0 12 12"
           aria-hidden
-          className={`h-3 w-3 transition-transform duration-200 ${
+          className={`h-2.5 w-2.5 transition-transform duration-200 ${
             open ? "rotate-180" : ""
           }`}
           fill="none"
@@ -127,7 +137,7 @@ export function NavDropdown({
         role="menu"
         className={`
           overflow-hidden transition-all duration-200
-          lg:absolute lg:left-1/2 lg:top-full lg:z-50 lg:min-w-[11.5rem] lg:-translate-x-1/2
+          lg:absolute lg:left-1/2 lg:top-full lg:z-50 lg:min-w-[12rem] lg:-translate-x-1/2
           lg:rounded-[10px] lg:border lg:p-1.5 lg:shadow-[0_16px_40px_-20px_rgba(15,10,26,0.45)]
           ${panelClass}
           ${

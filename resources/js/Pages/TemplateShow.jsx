@@ -40,7 +40,7 @@ export default function TemplateShow({ slug }) {
                 path={`/templates/${entry.slug}`}
                 noIndex={preview}
             />
-            {!preview && (
+            {!preview && entry.slug !== 'skela' && (
                 <div className="sticky top-0 z-50 flex items-center justify-between bg-plum px-5 py-2.5 text-sm text-white">
                     <Link href="/templates" className="font-regular text-white/90 hover:text-white">
                         ← All templates

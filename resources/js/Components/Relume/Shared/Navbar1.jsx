@@ -167,14 +167,20 @@ export function Navbar1() {
                 ]}
               />
 
-              <div className="mt-4 lg:ml-3 lg:mt-0">
+              <div className="mt-4 lg:ml-4 lg:mt-0">
                 <Button
                   variant={overHero ? "primary" : "primary-light"}
-                  className="w-full px-5 py-2.5 lg:w-auto"
+                  className="w-full px-6 py-3 font-heading text-[0.72rem] uppercase tracking-[0.16em] lg:w-auto"
                   href="/contact"
                   onClick={nav.closeMobileMenu}
                 >
-                  Start a project →
+                  Start a project
+                  <span
+                    aria-hidden
+                    className="translate-y-px text-[0.95em] transition-transform duration-200 group-hover/btn:translate-x-1"
+                  >
+                    →
+                  </span>
                 </Button>
               </div>
             </div>

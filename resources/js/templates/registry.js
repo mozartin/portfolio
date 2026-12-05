@@ -74,6 +74,48 @@ export const templates = [
         previewColor: '#0C0C0C',
         load: () => import('./inkwell'),
     },
+    {
+        slug: 'pixie',
+        name: 'Pixie',
+        blurb: 'Kids’ development centre & language school. Blob program cards, age filter, collect-stars trial game.',
+        previewColor: '#FFFDF7',
+        load: () => import('./pixie'),
+    },
+    {
+        slug: 'eclat',
+        name: 'Éclat',
+        blurb: 'Quiet luxury aesthetic clinic. Skin Ritual quiz, cursor light on textures, mask hero, before/after gallery.',
+        previewColor: '#F1E7DA',
+        load: () => import('./eclat'),
+    },
+    {
+        slug: 'wagz',
+        name: 'Wagz',
+        blurb: 'Fresh pet grooming salon. Live price calculator, wash-cycle bubbles, before/after sliders, temperament booking.',
+        previewColor: '#FFFCF5',
+        load: () => import('./wagz'),
+    },
+    {
+        slug: 'slab',
+        name: 'Slab',
+        blurb: 'Brutalist-minimal interior architecture. Hotspot project showcase, cursor-follow index, before/after material case studies.',
+        previewColor: '#D9D7D2',
+        load: () => import('./slab'),
+    },
+    {
+        slug: 'meridian',
+        name: 'Meridian',
+        blurb: 'Authoritative law boutique. Case-file folders, redacted reveals, verdict stamps, and a four-step case triage.',
+        previewColor: '#F7F4EE',
+        load: () => import('./meridian'),
+    },
+    {
+        slug: 'skela',
+        name: 'Skela',
+        blurb: 'Premium Dutch gevelmontage. Panel-grid hero, scroll-driven process, accordion services, offerte flow.',
+        previewColor: '#F2F4F5',
+        load: () => import('./skela'),
+    },
 ];
 
 export function findTemplate(slug) {

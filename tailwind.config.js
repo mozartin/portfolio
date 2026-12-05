@@ -20,11 +20,15 @@ export default {
                 script: ['Great Vibes', 'cursive'],
             },
             colors: {
-                'primary-bg': '#E4EFEE',
+                'primary-bg': '#F8E8ED',
                 'secondary-bg': '#F9F3F6',
-                'third-bg': '#3D9A8C',
+                'third-bg': '#B84466',
                 'text-primary': '#07080B',
-                'button-primary': '#5DBBA8',
+                'button-primary': {
+                    DEFAULT: '#C95374',
+                    hover: '#B84466',
+                    active: '#A33858',
+                },
                 'lavender': '#B8A4D6',
                 'purple': '#7C5CB8',
                 'mist': '#F3F0F6',

@@ -15,27 +15,37 @@ export function NavLink({
       : url === href || url.startsWith(href + "/");
   const isLight = variant === "light";
 
-  const activeClass = isLight
-    ? "text-white font-medium underline decoration-lavender/70 underline-offset-[6px] decoration-2"
-    : "text-plum font-medium underline decoration-purple underline-offset-[6px] decoration-2";
-
-  const inactiveClass = isLight
-    ? "text-white/75 hover:text-white"
-    : "text-plum/70 hover:text-plum";
+  const idle = isLight
+    ? "text-white/90 hover:text-white"
+    : "text-plum hover:text-purple";
+  const active = isLight ? "text-white" : "text-plum";
+  const rule = isLight ? "bg-lavender" : "bg-purple";
 
   return (
     <Link
       href={href}
       onClick={onClick}
       className={`
-        block px-3 py-2.5 text-center font-regular text-base
+        group relative mx-1 block px-2.5 py-3 text-center
+        font-heading text-[0.75rem] font-normal uppercase tracking-[0.16em]
         transition-colors duration-300 ease-out
         first:mt-2 lg:first:mt-0
-        ${isActive ? activeClass : inactiveClass}
+        ${isActive ? active : idle}
         ${className}
       `}
     >
-      {children}
+      <span className="relative inline-block">
+        {children}
+        <span
+          aria-hidden
+          className={`
+            pointer-events-none absolute -bottom-1.5 left-1/2 h-px w-[118%] -translate-x-1/2
+            origin-center transition-transform duration-300 ease-out
+            ${rule}
+            ${isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}
+          `}
+        />
+      </span>
     </Link>
   );
 }
