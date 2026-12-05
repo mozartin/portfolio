@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "@inertiajs/react";
 
 /**
- * Solid CTAs use `button-primary` (berry rose) — warm contrast to plum/violet.
+ * Solid CTAs use `button-primary` (yellow) with plum text.
  * Keep hover/active shades in sync with tailwind.config.js.
  */
 export function Button({
@@ -23,9 +23,9 @@ export function Button({
     secondary:
       "border border-white/80 bg-transparent text-white hover:bg-white/10 focus-visible:ring-white/40",
     "primary-light":
-      "border border-transparent bg-button-primary text-white hover:border-button-primary-hover hover:bg-button-primary-hover active:border-button-primary-active active:bg-button-primary-active focus-visible:ring-button-primary/40",
+      "border border-transparent bg-button-primary text-purple hover:border-button-primary-hover hover:bg-button-primary-hover active:border-button-primary-active active:bg-button-primary-active focus-visible:ring-button-primary/40",
     "secondary-light":
-      "border border-button-primary bg-transparent text-button-primary hover:bg-button-primary/10 focus-visible:ring-button-primary/30",
+      "border border-button-primary bg-transparent text-purple hover:bg-button-primary/15 focus-visible:ring-button-primary/30",
     link: "rounded-none px-0 py-0 text-text-primary hover:underline underline-offset-4 focus-visible:ring-0",
   };
 

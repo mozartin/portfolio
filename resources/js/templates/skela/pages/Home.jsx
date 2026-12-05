@@ -24,8 +24,12 @@ export default function Home({ onNavigate }) {
                                 as="article"
                                 className="tpl-skela-usp-item"
                             >
+                                <span className="tpl-skela-usp-index" aria-hidden>
+                                    {String(index + 1).padStart(2, '0')}
+                                </span>
                                 <div className="tpl-skela-usp-body">
                                     <h3>{item.title}</h3>
+                                    <p>{item.text}</p>
                                 </div>
                                 <span className="tpl-skela-usp-bar" aria-hidden />
                             </Reveal>

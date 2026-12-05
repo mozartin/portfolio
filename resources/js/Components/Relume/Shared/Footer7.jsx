@@ -33,7 +33,7 @@ export function Footer7() {
             </li>
             <li>
               <NavLink href="/about" variant="light">
-                About
+                Meet me
               </NavLink>
             </li>
             <li>

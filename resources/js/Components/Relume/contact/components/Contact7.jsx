@@ -4,7 +4,7 @@ import { Button } from "../../Shared/Button";
 import React, { useEffect, useState } from "react";
 import { useForm, usePage } from "@inertiajs/react";
 import { motion } from "framer-motion";
-import { BiEnvelope, BiUser, BiMessageDetail, BiCheck } from "react-icons/bi";
+import { BiEnvelope, BiUser, BiMessageDetail, BiCheck, BiLogoLinkedin } from "react-icons/bi";
 import { useIsMobile } from "../../../../hooks/useIsMobile";
 import { StudioRule } from "../../Shared/StudioRule";
 
@@ -17,7 +17,7 @@ function FloatingInput({ id, label, type = "text", icon: Icon, value, onChange, 
       <div className="relative">
         {Icon && (
           <Icon className={`absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 transition-colors duration-200 ${
-            focused ? "text-button-primary" : "text-plum/30"
+            focused ? "text-purple" : "text-plum/30"
           }`} />
         )}
         <input
@@ -45,13 +45,13 @@ function FloatingInput({ id, label, type = "text", icon: Icon, value, onChange, 
             pointer-events-none absolute font-regular text-sm transition-all duration-200
             ${Icon ? "left-12" : "left-4"}
             ${isActive
-              ? `-top-2.5 bg-white px-1.5 text-xs ${focused ? "text-button-primary" : "text-plum/50"}`
+              ? `-top-2.5 bg-white px-1.5 text-xs ${focused ? "text-purple" : "text-plum/50"}`
               : "top-4 text-plum/40"
             }
           `}
         >
           {label}
-          {required && <span className="ml-0.5 text-button-primary">*</span>}
+          {required && <span className="ml-0.5 text-purple">*</span>}
         </label>
       </div>
       {error && (
@@ -69,7 +69,7 @@ function FloatingTextarea({ id, label, value, onChange, error, required = true }
     <div className="relative">
       <div className="relative">
         <BiMessageDetail className={`absolute left-4 top-4 h-5 w-5 transition-colors duration-200 ${
-          focused ? "text-button-primary" : "text-plum/30"
+          focused ? "text-purple" : "text-plum/30"
         }`} />
         <textarea
           id={id}
@@ -94,13 +94,13 @@ function FloatingTextarea({ id, label, value, onChange, error, required = true }
           className={`
             pointer-events-none absolute left-12 font-regular text-sm transition-all duration-200
             ${isActive
-              ? `-top-2.5 bg-white px-1.5 text-xs ${focused ? "text-button-primary" : "text-plum/50"}`
+              ? `-top-2.5 bg-white px-1.5 text-xs ${focused ? "text-purple" : "text-plum/50"}`
               : "top-4 text-plum/40"
             }
           `}
         >
           {label}
-          {required && <span className="ml-0.5 text-button-primary">*</span>}
+          {required && <span className="ml-0.5 text-purple">*</span>}
         </label>
       </div>
       {error && (
@@ -173,13 +173,36 @@ export function Contact7() {
             <p className="mb-6 font-regular text-plum/70 md:text-md">
               Tell me about your project or idea - let&apos;s see how I can help.
             </p>
-            <div className="flex items-center gap-4">
-              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-purple/10 text-purple">
-                <BiEnvelope className="h-5 w-5" />
+            <div className="flex flex-col gap-5">
+              <div className="flex items-center gap-4">
+                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-purple/10 text-purple">
+                  <BiEnvelope className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="font-regular text-sm text-plum/50">Email</p>
+                  <a
+                    href="mailto:olena.beliavska@icloud.com"
+                    className="font-regular text-sm text-plum transition-colors hover:text-purple"
+                  >
+                    olena.beliavska@icloud.com
+                  </a>
+                </div>
               </div>
-              <div>
-                <p className="font-regular text-sm text-plum/50">Email</p>
-                <p className="font-regular text-sm">olena.beliavska@icloud.com</p>
+              <div className="flex items-center gap-4">
+                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-purple/10 text-purple">
+                  <BiLogoLinkedin className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="font-regular text-sm text-plum/50">LinkedIn</p>
+                  <a
+                    href="https://www.linkedin.com/in/olenabeliavska"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-regular text-sm text-plum transition-colors hover:text-purple"
+                  >
+                    linkedin.com/in/olenabeliavska
+                  </a>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -243,12 +266,12 @@ export function Contact7() {
                       className="peer sr-only"
                     />
                     <div className="flex h-5 w-5 items-center justify-center rounded-md border-2 border-button-primary/30 transition-all duration-200 peer-checked:border-button-primary peer-checked:bg-button-primary group-hover:border-button-primary/50">
-                      {agreed && <BiCheck className="h-3.5 w-3.5 text-white" />}
+                      {agreed && <BiCheck className="h-3.5 w-3.5 text-plum" />}
                     </div>
                   </div>
                   <span className="font-regular text-sm text-plum/60 transition-colors group-hover:text-plum/80">
                     I agree to the processing of my personal data
-                    <span className="ml-0.5 text-button-primary">*</span>
+                    <span className="ml-0.5 text-purple">*</span>
                   </span>
                 </label>
 
@@ -256,9 +279,9 @@ export function Contact7() {
                   variant="primary-light"
                   type="submit"
                   disabled={processing || !agreed || !data.name.trim() || !data.email.trim() || !data.message.trim()}
-                  className={`w-full justify-center ${
+                  className={`w-full justify-center text-purple ${
                     processing || !agreed || !data.name.trim() || !data.email.trim() || !data.message.trim()
-                      ? "cursor-not-allowed opacity-40"
+                      ? "cursor-not-allowed opacity-55"
                       : ""
                   }`}
                 >

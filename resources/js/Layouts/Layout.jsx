@@ -51,12 +51,12 @@ export default function Layout({ children, title = 'Portfolio' }) {
                 <main className="flex-grow">{children}</main>
 
                 {/* Footer */}
-                <footer className="bg-third-bg text-white">
+                <footer className="bg-third-bg text-plum">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                             <div>
                                 <h3 className="text-lg font-semibold mb-4">Portfolio</h3>
-                                <p className="text-white/80 text-sm">
+                                <p className="text-plum/80 text-sm">
                                     Building beautiful and functional websites that make a difference.
                                 </p>
                             </div>
@@ -64,17 +64,17 @@ export default function Layout({ children, title = 'Portfolio' }) {
                                 <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
                                 <ul className="space-y-2 text-sm">
                                     <li>
-                                        <Link href="/" className="text-white/80 hover:text-white transition-colors">
+                                        <Link href="/" className="text-plum/80 hover:text-plum transition-colors">
                                             Home
                                         </Link>
                                     </li>
                                     <li>
-                                        <Link href="#work" className="text-white/80 hover:text-white transition-colors">
+                                        <Link href="#work" className="text-plum/80 hover:text-plum transition-colors">
                                             Work
                                         </Link>
                                     </li>
                                     <li>
-                                        <Link href="#about" className="text-white/80 hover:text-white transition-colors">
+                                        <Link href="#about" className="text-plum/80 hover:text-plum transition-colors">
                                             About
                                         </Link>
                                     </li>
@@ -84,24 +84,24 @@ export default function Layout({ children, title = 'Portfolio' }) {
                                 <h3 className="text-lg font-semibold mb-4">Connect</h3>
                                 <ul className="space-y-2 text-sm">
                                     <li>
-                                        <a href="mailto:contact@portfolio.com" className="text-white/80 hover:text-white transition-colors">
+                                        <a href="mailto:contact@portfolio.com" className="text-plum/80 hover:text-plum transition-colors">
                                             Email
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="#" className="text-white/80 hover:text-white transition-colors">
+                                        <a href="#" className="text-plum/80 hover:text-plum transition-colors">
                                             LinkedIn
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="#" className="text-white/80 hover:text-white transition-colors">
+                                        <a href="#" className="text-plum/80 hover:text-plum transition-colors">
                                             GitHub
                                         </a>
                                     </li>
                                 </ul>
                             </div>
                         </div>
-                        <div className="mt-8 pt-8 border-t border-white/20 text-center text-sm text-white/60">
+                        <div className="mt-8 pt-8 border-t border-plum/20 text-center text-sm text-plum/60">
                             <p>&copy; {new Date().getFullYear()} Portfolio. All rights reserved.</p>
                         </div>
                     </div>

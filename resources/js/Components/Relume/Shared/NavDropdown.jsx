@@ -5,6 +5,7 @@ import { Link, usePage } from "@inertiajs/react";
 
 export function NavDropdown({
   label,
+  href,
   items,
   variant = "default",
   onNavigate,
@@ -16,9 +17,11 @@ export function NavDropdown({
   const rootRef = useRef(null);
   const closeTimer = useRef(null);
 
-  const isActive = items.some(
-    (item) => path === item.href || path.startsWith(item.href + "/"),
-  );
+  const isActive =
+    (href && (path === href || path.startsWith(href + "/"))) ||
+    items.some(
+      (item) => path === item.href || path.startsWith(item.href + "/"),
+    );
 
   const clearCloseTimer = () => {
     if (closeTimer.current) {
@@ -84,6 +87,44 @@ export function NavDropdown({
     ? "bg-white/10 text-white"
     : "bg-mist text-plum";
 
+  const triggerClass = `
+    group relative mx-1 flex w-full items-center justify-center gap-1 px-2.5 py-3 text-center
+    font-heading text-[0.75rem] font-normal uppercase tracking-[0.16em]
+    transition-colors duration-300 ease-out lg:w-auto
+    ${isActive || open ? active : idle}
+  `;
+
+  const underline = (
+    <span
+      aria-hidden
+      className={`
+        pointer-events-none absolute -bottom-1.5 left-1/2 h-px w-[118%] -translate-x-1/2
+        origin-center transition-transform duration-300 ease-out
+        ${rule}
+        ${isActive || open ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}
+      `}
+    />
+  );
+
+  const chevron = (
+    <svg
+      viewBox="0 0 12 12"
+      aria-hidden
+      className={`h-2.5 w-2.5 transition-transform duration-200 ${
+        open ? "rotate-180" : ""
+      }`}
+      fill="none"
+    >
+      <path
+        d="M2.5 4.5 6 8l3.5-3.5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+
   return (
     <div
       ref={rootRef}
@@ -91,47 +132,48 @@ export function NavDropdown({
       onMouseEnter={openMenu}
       onMouseLeave={scheduleClose}
     >
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-haspopup="menu"
-        onClick={() => setOpen((prev) => !prev)}
-        className={`
-          group relative mx-1 flex w-full items-center justify-center gap-1.5 px-2.5 py-3 text-center
-          font-heading text-[0.75rem] font-normal uppercase tracking-[0.16em]
-          transition-colors duration-300 ease-out lg:w-auto
-          ${isActive || open ? active : idle}
-        `}
-      >
-        <span className="relative inline-block">
-          {label}
-          <span
-            aria-hidden
-            className={`
-              pointer-events-none absolute -bottom-1.5 left-1/2 h-px w-[118%] -translate-x-1/2
-              origin-center transition-transform duration-300 ease-out
-              ${rule}
-              ${isActive || open ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}
-            `}
-          />
-        </span>
-        <svg
-          viewBox="0 0 12 12"
-          aria-hidden
-          className={`h-2.5 w-2.5 transition-transform duration-200 ${
-            open ? "rotate-180" : ""
-          }`}
-          fill="none"
+      {href ? (
+        <div className={triggerClass}>
+          <Link
+            href={href}
+            onClick={() => {
+              setOpen(false);
+              onNavigate?.();
+            }}
+            className="relative inline-block"
+          >
+            {label}
+            {underline}
+          </Link>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-haspopup="menu"
+            aria-label={`${label} menu`}
+            onClick={(event) => {
+              event.preventDefault();
+              setOpen((prev) => !prev);
+            }}
+            className="inline-flex items-center justify-center rounded-[4px] p-0.5 transition-colors"
+          >
+            {chevron}
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-haspopup="menu"
+          onClick={() => setOpen((prev) => !prev)}
+          className={triggerClass}
         >
-          <path
-            d="M2.5 4.5 6 8l3.5-3.5"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </button>
+          <span className="relative inline-block">
+            {label}
+            {underline}
+          </span>
+          {chevron}
+        </button>
+      )}
 
       <div
         role="menu"

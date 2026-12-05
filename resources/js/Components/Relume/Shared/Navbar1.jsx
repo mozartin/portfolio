@@ -58,7 +58,7 @@ export function Navbar1() {
         className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-300 ${
           overHero
             ? "border-b border-transparent bg-transparent"
-            : "border-b border-plum/10 bg-[#FFFBFE]"
+            : "border-b border-plum/10 bg-[#FFFCF5]"
         }`}
       >
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-[5%] lg:min-h-18">
@@ -132,7 +132,7 @@ export function Navbar1() {
             className={`absolute left-0 top-full w-full overflow-hidden border-b backdrop-blur-xl lg:static lg:flex lg:w-auto lg:items-center lg:gap-1 lg:overflow-visible lg:border-0 lg:bg-transparent lg:backdrop-blur-none lg:[--height-closed:auto] lg:[--height-open:auto] ${
               overHero
                 ? "border-white/10 bg-[#140c24]/95"
-                : "border-plum/10 bg-[#FFFBFE]"
+                : "border-plum/10 bg-[#FFFCF5]"
             }`}
           >
             <div className="flex flex-col px-[5%] pb-6 pt-2 lg:flex-row lg:items-center lg:gap-1 lg:p-0">
@@ -148,7 +148,7 @@ export function Navbar1() {
                 variant={linkVariant}
                 onClick={nav.closeMobileMenu}
               >
-                About
+                Meet me
               </NavLink>
               <NavLink
                 href="/services"
@@ -158,11 +158,12 @@ export function Navbar1() {
                 Services
               </NavLink>
               <NavDropdown
-                label="Work"
+                label="Projects"
+                href="/showcase"
                 variant={linkVariant}
                 onNavigate={nav.closeMobileMenu}
                 items={[
-                  { label: "Showcases", href: "/showcase" },
+                  { label: "Case studies", href: "/showcase" },
                   { label: "Templates", href: "/templates" },
                 ]}
               />

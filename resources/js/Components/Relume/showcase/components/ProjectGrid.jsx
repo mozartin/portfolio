@@ -12,7 +12,7 @@ import {
   mediaTransition,
 } from "../../Shared/cardMotion";
 
-function ProjectCard({ project, stagger = 0 }) {
+export function ProjectCard({ project, stagger = 0 }) {
   const ref = useRef(null);
   const inView = useInView(ref, {
     once: true,

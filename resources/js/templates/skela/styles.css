@@ -1837,9 +1837,9 @@
     }
 }
 
-/* USP — separate cards */
+/* USP — desktop cards with index + copy; hidden on mobile */
 .tpl-skela-usp-section {
-    /* Same page bg as Diensten — no surface strip */
+    display: none;
     padding-block: clamp(40px, 6vw, 72px);
     background: var(--bg);
 }
@@ -1847,19 +1847,20 @@
 .tpl-skela-usp {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: clamp(8px, 1.6vw, 20px);
+    gap: clamp(12px, 1.8vw, 20px);
 }
 
 .tpl-skela-usp-item {
     position: relative;
     display: grid;
-    place-items: center;
-    padding: clamp(28px, 4vw, 44px) clamp(20px, 3vw, 36px);
+    grid-template-rows: auto 1fr;
+    gap: var(--space-4);
+    padding: clamp(28px, 4vw, 44px) clamp(20px, 3vw, 36px) clamp(32px, 4vw, 48px);
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     overflow: hidden;
-    text-align: center;
+    text-align: left;
 }
 
 .tpl-skela-usp-item.tpl-skela-reveal {
@@ -1878,17 +1879,36 @@
     transform: none;
 }
 
+.tpl-skela-usp-index {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 5vw, 3.75rem);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 0.9;
+    color: color-mix(in srgb, var(--blue) 18%, transparent);
+    transition: color 420ms var(--ease), transform 420ms var(--ease);
+}
+
 .tpl-skela-usp-body {
     position: relative;
     z-index: 1;
-    max-width: 18ch;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 34ch;
 }
 
 .tpl-skela-usp-item h3 {
     margin: 0;
-    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+    font-size: clamp(1.2rem, 1.6vw, 1.4rem);
     letter-spacing: -0.02em;
-    text-wrap: balance;
+}
+
+.tpl-skela-usp-item p {
+    margin: 0;
+    color: color-mix(in srgb, var(--ink) 82%, var(--steel));
+    font-size: 17px;
+    line-height: 1.55;
 }
 
 .tpl-skela-usp-bar {
@@ -1909,24 +1929,35 @@
     color: var(--ink);
 }
 
+.tpl-skela-usp-item:hover .tpl-skela-usp-index,
+.tpl-skela-usp-item:focus-within .tpl-skela-usp-index {
+    color: color-mix(in srgb, var(--blue) 38%, transparent);
+    transform: translateY(-4px);
+}
+
 .tpl-skela-usp-item:hover .tpl-skela-usp-bar,
 .tpl-skela-usp-item:focus-within .tpl-skela-usp-bar {
     transform: scaleX(1);
 }
 
-/* Hide USP strip on mobile */
-@media (max-width: 799px) {
+@media (min-width: 800px) {
     .tpl-skela-usp-section {
-        display: none;
+        display: block;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .tpl-skela-usp-item,
     .tpl-skela-usp-item.tpl-skela-reveal,
+    .tpl-skela-usp-index,
     .tpl-skela-usp-bar {
         transition: none;
         opacity: 1;
+        transform: none;
+    }
+
+    .tpl-skela-usp-item:hover .tpl-skela-usp-index,
+    .tpl-skela-usp-item:focus-within .tpl-skela-usp-index {
         transform: none;
     }
 }
