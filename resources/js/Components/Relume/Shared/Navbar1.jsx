@@ -190,7 +190,7 @@ export function Navbar1() {
       </section>
 
       {/* Offset under fixed nav - skip on pages with full-bleed dark hero */}
-      {!hasDarkHero && <div className="h-16 bg-mist md:h-18" aria-hidden />}
+      {!hasDarkHero && <div className="h-16 bg-cream md:h-18" aria-hidden />}
     </>
   );
 }

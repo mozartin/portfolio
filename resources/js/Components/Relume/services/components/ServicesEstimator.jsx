@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BiCheck, BiMinus, BiPlus } from "react-icons/bi";
 import { router } from "@inertiajs/react";
 import { Button } from "../../Shared/Button";
+import { PaperGrain } from "../../Shared/PaperGrain";
 import { StudioRule } from "../../Shared/StudioRule";
 import { useIsMobile } from "../../../../hooks/useIsMobile";
 import { ModuleInfoTip } from "./ModuleInfoTip";
@@ -240,12 +241,16 @@ function NotSureHelper({ t, onPick, onClose }) {
 export function ServicesEstimator() {
   const m = useIsMobile();
   const quiz = useQuizState();
-  const { state, estimate, lang, setLang } = quiz;
-  const t = (key, vars) => translate(lang, key, vars);
+  const { state, estimate } = quiz;
+  const t = (key, vars) => translate("en", key, vars);
   const [breakdownOpen, setBreakdownOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [planOpen, setPlanOpen] = useState(false);
   const [helperOpen, setHelperOpen] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
+  const [submitted, setSubmitted] = useState(null);
   const step = state.step ?? 0;
 
   const exampleTemplates = useMemo(() => templates.slice(0, 2), []);
@@ -285,26 +290,182 @@ export function ServicesEstimator() {
     return ids.filter((id) => !(locked[id] > 0));
   }, [state.type, locked]);
 
-  const sendEstimate = () => {
-    const message = buildEstimateBrief(state, lang);
-    try {
-      sessionStorage.setItem("services-estimate", message);
-    } catch {
-      // ignore
+  const validateContact = () => {
+    const c = state.contact ?? {};
+    const next = {};
+    if (!c.name?.trim()) next.name = t("result.required");
+    if (!c.email?.trim()) next.email = t("result.required");
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email.trim())) {
+      next.email = t("result.invalidEmail");
     }
-    trackQuiz("estimate_sent", {
-      build: estimate.build,
-      subscription: estimate.subscription,
-      type: state.type,
-    });
-    router.get("/contact");
+    if (!c.phone?.trim()) next.phone = t("result.required");
+    setFieldErrors(next);
+    return Object.keys(next).length === 0;
   };
+
+  const sendEstimate = () => {
+    if (sending) return;
+    if (!validateContact()) return;
+
+    const message = buildEstimateBrief(state, "en");
+    const contact = {
+      name: state.contact.name.trim(),
+      email: state.contact.email.trim(),
+      phone: state.contact.phone.trim(),
+      url: state.contact.url?.trim() ?? "",
+    };
+
+    setSending(true);
+    setSendError("");
+
+    router.post(
+      "/contact",
+      {
+        name: contact.name,
+        email: contact.email,
+        phone: contact.phone,
+        message,
+      },
+      {
+        preserveScroll: true,
+        preserveState: true,
+        onSuccess: () => {
+          trackQuiz("estimate_sent", {
+            build: estimate.build,
+            subscription: estimate.subscription,
+            type: state.type,
+          });
+          setSubmitted({
+            contact,
+            notes: state.notes?.trim() ?? "",
+            build: formatEuro(estimate.build, {
+              from: estimate.flags.includes("from"),
+            }),
+            subscription: `${formatEuro(estimate.subscription)}${t("quiz.perMonth")}`,
+            brief: message,
+          });
+          setSending(false);
+          try {
+            sessionStorage.removeItem("services-estimate");
+          } catch {
+            // ignore
+          }
+        },
+        onError: () => {
+          setSendError(t("result.sendError"));
+          setSending(false);
+        },
+        onFinish: () => setSending(false),
+      }
+    );
+  };
+
+  if (submitted) {
+    return (
+      <section
+        id="estimator"
+        className="relative overflow-hidden bg-cream px-[5%] py-16 text-plum md:py-24 lg:py-28"
+      >
+        <PaperGrain />
+        <div className="container relative z-10 mx-auto max-w-2xl">
+          <motion.div
+            initial={m ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={m ? { duration: 0 } : { duration: 0.55, ease: "easeOut" }}
+            className="rounded-[14px] border border-plum/10 bg-white p-8 shadow-[0_12px_40px_-24px_rgba(15,10,26,0.35)] md:p-10"
+          >
+            <StudioRule align="left" className="mb-6" />
+            <p className="mb-2 font-regular italic text-purple">Estimator</p>
+            <h2 className="mb-3 font-heading text-3xl font-bold md:text-4xl">
+              {t("result.successTitle")}
+            </h2>
+            <p className="mb-8 font-regular text-plum/70 md:text-md">
+              {t("result.successLede")}
+            </p>
+
+            <p className="mb-4 font-heading text-sm font-bold uppercase tracking-[0.16em] text-purple/70">
+              {t("result.successSummary")}
+            </p>
+            <dl className="space-y-3 border-y border-plum/10 py-5 font-regular text-sm">
+              <div className="flex justify-between gap-4">
+                <dt className="text-plum/55">{t("result.name")}</dt>
+                <dd className="text-right font-medium text-plum">
+                  {submitted.contact.name}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-plum/55">{t("result.email")}</dt>
+                <dd className="text-right font-medium text-plum">
+                  {submitted.contact.email}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-plum/55">{t("result.phone")}</dt>
+                <dd className="text-right font-medium text-plum">
+                  {submitted.contact.phone}
+                </dd>
+              </div>
+              {submitted.contact.url ? (
+                <div className="flex justify-between gap-4">
+                  <dt className="text-plum/55">{t("result.url")}</dt>
+                  <dd className="text-right font-medium text-plum">
+                    {submitted.contact.url}
+                  </dd>
+                </div>
+              ) : null}
+              <div className="flex justify-between gap-4">
+                <dt className="text-plum/55">{t("result.buildTotal")}</dt>
+                <dd className="text-right font-heading font-bold text-purple">
+                  {submitted.build}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-plum/55">{t("result.subTotal")}</dt>
+                <dd className="text-right font-heading font-bold text-purple">
+                  {submitted.subscription}
+                </dd>
+              </div>
+            </dl>
+
+            {submitted.notes ? (
+              <p className="mt-5 font-regular text-sm text-plum/70">
+                <span className="text-plum/50">{t("result.goalLabel")} </span>
+                {submitted.notes}
+              </p>
+            ) : null}
+
+            <pre className="mt-6 max-h-48 overflow-auto rounded-[8px] border border-plum/10 bg-mist/60 p-4 font-regular text-[12px] leading-relaxed text-plum/65 whitespace-pre-wrap">
+              {submitted.brief}
+            </pre>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button
+                variant="primary-light"
+                className="flex-1 justify-center"
+                href="/showcase"
+              >
+                {t("result.viewProjects")}
+              </Button>
+              <Button
+                variant="outline-purple"
+                className="flex-1 justify-center"
+                href="/"
+              >
+                {t("result.backHome")}
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
       id="estimator"
-      className="relative overflow-hidden bg-mist px-[5%] py-16 text-plum md:py-24 lg:py-28"
+      className="relative overflow-hidden bg-cream px-[5%] py-16 text-plum md:py-24 lg:py-28"
     >
+      <PaperGrain />
       <div className="container relative z-10 mx-auto max-w-3xl">
         <motion.div
           className="mb-10 text-center"
@@ -313,24 +474,7 @@ export function ServicesEstimator() {
           transition={m ? { duration: 0 } : { duration: 0.6, ease: "easeOut" }}
         >
           <StudioRule className="mb-6" />
-          <div className="mb-3 flex items-center justify-center gap-2">
-            <p className="font-regular italic text-purple">Estimator</p>
-            <span className="text-plum/30">·</span>
-            <div className="flex gap-1" role="group" aria-label={t("quiz.lang")}>
-              {["en", "ru"].map((code) => (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => setLang(code)}
-                  className={`px-2 py-0.5 font-heading text-xs uppercase tracking-wide ${
-                    lang === code ? "text-purple" : "text-plum/35 hover:text-plum/60"
-                  }`}
-                >
-                  {code}
-                </button>
-              ))}
-            </div>
-          </div>
+          <p className="mb-3 font-regular italic text-purple">Estimator</p>
           <h2 className="mb-4 font-heading text-4xl font-bold md:text-5xl lg:text-6xl">
             {t("quiz.title")}
           </h2>
@@ -969,34 +1113,62 @@ export function ServicesEstimator() {
                         />
                       </label>
                       {[
-                        ["name", "result.name"],
-                        ["email", "result.email"],
-                        ["phone", "result.phone"],
-                        ["url", "result.url"],
-                      ].map(([field, key]) => (
+                        ["name", "result.name", true],
+                        ["email", "result.email", true],
+                        ["phone", "result.phone", true],
+                        ["url", "result.url", false],
+                      ].map(([field, key, required]) => (
                         <label key={field} className="block">
                           <span className="mb-1.5 block font-regular text-sm text-plum/60">
                             {t(key)}
+                            {required ? (
+                              <span className="ml-0.5 text-purple">*</span>
+                            ) : null}
                           </span>
                           <input
                             type={field === "email" ? "email" : "text"}
+                            required={required}
+                            aria-required={required}
                             value={state.contact?.[field] ?? ""}
-                            onChange={(e) =>
-                              quiz.setContact({ [field]: e.target.value })
-                            }
-                            className="w-full rounded-[8px] border border-plum/10 bg-white px-3 py-2.5 font-regular text-sm text-plum outline-none focus:border-purple focus:ring-2 focus:ring-purple/10"
+                            onChange={(e) => {
+                              quiz.setContact({ [field]: e.target.value });
+                              if (fieldErrors[field]) {
+                                setFieldErrors((prev) => {
+                                  const next = { ...prev };
+                                  delete next[field];
+                                  return next;
+                                });
+                              }
+                            }}
+                            className={`w-full rounded-[8px] border bg-white px-3 py-2.5 font-regular text-sm text-plum outline-none focus:border-purple focus:ring-2 focus:ring-purple/10 ${
+                              fieldErrors[field]
+                                ? "border-red-400 ring-2 ring-red-50"
+                                : "border-plum/10"
+                            }`}
                           />
+                          {fieldErrors[field] ? (
+                            <p className="mt-1.5 font-regular text-xs text-red-500">
+                              {fieldErrors[field]}
+                            </p>
+                          ) : null}
                         </label>
                       ))}
                     </div>
+
+                    {sendError ? (
+                      <p className="mt-4 font-regular text-sm text-red-500">
+                        {sendError}
+                      </p>
+                    ) : null}
 
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                       <Button
                         variant="primary-light"
                         className="flex-1 justify-center"
                         onClick={sendEstimate}
+                        disabled={sending}
                       >
-                        {t("result.send")}
+                        {sending ? t("result.sending") : t("result.send")}
                       </Button>
                       <Button
                         variant="secondary-light"

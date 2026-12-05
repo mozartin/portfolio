@@ -14,6 +14,7 @@ class ContactController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
+            'phone' => 'nullable|string|max:80',
             'message' => 'required|string|max:5000',
         ]);
 
@@ -29,6 +30,7 @@ class ContactController extends Controller
             $notificationHtml = View::make('emails.contact-notification', [
                 'name' => $validated['name'],
                 'email' => $validated['email'],
+                'phone' => $validated['phone'] ?? null,
                 'contactMessage' => $validated['message'],
             ])->render();
 

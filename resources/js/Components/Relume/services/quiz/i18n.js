@@ -11,7 +11,6 @@ const en = {
   "quiz.from": "from",
   "quiz.breakdown": "Breakdown",
   "quiz.hideBreakdown": "Hide",
-  "quiz.lang": "Language",
   "quiz.notSure": "Not sure?",
   "quiz.notSure.title": "Quick helper",
   "quiz.notSure.q1": "Do clients book a time with you?",
@@ -188,222 +187,25 @@ const en = {
   "result.url": "Instagram or current site URL",
   "result.notes": "Anything else?",
   "result.send": "Send this estimate",
+  "result.sending": "Sending…",
   "result.contactPlain": "Contact without estimate",
+  "result.required": "Required",
+  "result.invalidEmail": "Enter a valid email",
+  "result.sendError": "Could not send. Please try again.",
   "result.included": "Included",
   "result.addons": "Add-ons",
   "result.buildTotal": "Build total",
   "result.subTotal": "Monthly subscription",
+  "result.successTitle": "Estimate sent",
+  "result.successLede":
+    "Thanks — I received your estimate request and will get back to you soon.",
+  "result.successSummary": "What you sent",
+  "result.viewProjects": "View projects",
+  "result.backHome": "Back to home",
 };
 
-const ru = {
-  "quiz.title": "Что нужно - и сколько это будет стоить?",
-  "quiz.subtitle":
-    "Ответьте на несколько вопросов, отметьте модули и сразу увидите ориентир цены.",
-  "quiz.stepOf": "Шаг {current} из {total}",
-  "quiz.back": "Назад",
-  "quiz.continue": "Далее",
-  "quiz.build": "Разработка",
-  "quiz.subscription": "Подписка",
-  "quiz.perMonth": "/мес",
-  "quiz.from": "от",
-  "quiz.breakdown": "Детализация",
-  "quiz.hideBreakdown": "Скрыть",
-  "quiz.lang": "Язык",
-  "quiz.notSure": "Не уверены?",
-  "quiz.notSure.title": "Быстрый помощник",
-  "quiz.notSure.q1": "Клиенты записываются к вам на время?",
-  "quiz.notSure.q2": "Вы продаёте товары онлайн?",
-  "quiz.notSure.q3": "Будете регулярно публиковать статьи?",
-  "quiz.notSure.yes": "Да",
-  "quiz.notSure.no": "Нет",
-  "quiz.notSure.suggest": "Подходит: {type}",
-  "quiz.notSure.use": "Выбрать этот тип",
-  "quiz.notSure.close": "Закрыть",
-
-  "step.type.title": "Какой сайт вам нужен?",
-  "step.type.subtitle":
-    "Выберите один старт. Цена считается из базы и включённых модулей.",
-
-  "type.about.label": "О вас или вашем бизнесе",
-  "type.about.blurb": "Понятный сайт, чтобы вас нашли и вам доверяли.",
-  "type.booking.label": "Онлайн-запись",
-  "type.booking.blurb": "Сеансы, консультации или аренда.",
-  "type.shop.label": "Интернет-магазин",
-  "type.shop.blurb": "Каталог, корзина и оплата.",
-  "type.blog.label": "Блог или новости",
-  "type.blog.blurb": "Статьи, рубрики и публикации.",
-  "type.quiz.label": "Квиз или калькулятор",
-  "type.quiz.blurb": "Интерактив, который квалифицирует заявки.",
-  "type.company.label": "Корпоративный сайт",
-  "type.company.blurb": "Больше страниц, команда, кейсы, структура.",
-
-  "step.details.title": "Пара уточнений",
-  "step.details.subtitle": "Ответы подстраивают смету под выбранный тип.",
-
-  "step2.about.one": "Одна страница",
-  "step2.about.three": "До 3 страниц",
-  "step2.about.five": "До 5 страниц (+€80)",
-  "step2.about.gallery": "Галерея работ",
-  "step2.about.q": "Какой объём?",
-
-  "step2.booking.q": "Нужна предоплата или депозит при записи?",
-  "step2.booking.yes": "Да, добавить депозит (+€80)",
-  "step2.booking.no": "Нет",
-
-  "step2.shop.q": "Сколько товаров?",
-  "step2.shop.upto20": "До 20 товаров",
-  "step2.shop.20to100": "20-100 товаров (+€200)",
-  "step2.shop.100plus": "100+ товаров (по оценке)",
-
-  "step2.blog.q": "Будете регулярно публиковать статьи?",
-  "step2.blog.yes": "Да",
-  "step2.blog.no": "Скорее нет",
-  "step2.blog.tip":
-    "Если статей будет мало, лучше подойдёт сайт «О вас».",
-  "step2.blog.switch": "Перейти к «О вас»",
-
-  "step2.quiz.q": "Сколько квизов или калькуляторов?",
-  "step2.company.q": "Сколько страниц всего?",
-  "step2.company.hint": "€40 за страницу сверх 3. По умолчанию 5 страниц уже в типе.",
-
-  "step.design.title": "Как должен выглядеть сайт?",
-  "step.design.subtitle":
-    "Адаптация шаблона входит в базу. Дизайн с нуля дольше и +€50.",
-  "design.template.label": "Шаблон",
-  "design.template.blurb": "Цвета, шрифты, логотип и контент под ваш бренд.",
-  "design.scratch.label": "Дизайн с нуля",
-  "design.scratch.blurb":
-    "Нужен бриф. Концепция, главная, затем остальные страницы. Около 4-6 недель.",
-  "design.examples": "Примеры",
-  "design.exploreAll": "Смотреть все шаблоны",
-  "design.scratchNote":
-    "Старт после заполненного брифа. Концепция (1 круг), главная (2), остальные (1). Доп. круги - по часам.",
-
-  "step.addons.title": "Дополнения",
-  "step.addons.subtitle":
-    "Отметьте только нужное. 5 и более опциональных модулей дают −10% на них.",
-  "step.addons.included": "Уже входит в ваш выбор",
-  "step.addons.lockedHint": "Чтобы изменить, смените тип сайта",
-  "step.addons.recommended": "Рекомендуем вам",
-  "step.addons.more": "Ещё варианты",
-  "step.addons.needs": "Нужно: {module}",
-  "step.addons.add": "Добавить",
-  "step.addons.otherHint":
-    "Другие интеграции по запросу - CRM, календари, рассылки и кастомные связки.",
-  "step.addons.discountHint": "Добавьте ещё 1 для скидки 10%",
-  "step.addons.discountApplied": "Скидка на модули: -{amount}",
-  "step.addons.removedNotice":
-    "Убрано {modules}, потому что отключён нужный модуль.",
-  "step.addons.undo": "Отменить",
-  "step.addons.dismiss": "Закрыть",
-
-  "cat.design": "Дизайн",
-  "cat.content": "Контент",
-  "cat.admin": "Админка",
-  "cat.conversion": "Конверсия",
-  "cat.integrations": "Интеграции",
-  "cat.seo": "SEO",
-  "cat.other": "Прочее",
-
-  "mod.animLight": "Лёгкие анимации",
-  "mod.animMedium": "Средние анимации",
-  "mod.animComplex": "Сложные анимации",
-  "mod.extraPage": "Доп. страница",
-  "mod.blog": "Блог",
-  "mod.extraLanguage": "Доп. язык",
-  "mod.aiTools": "AI-перевод и контент в админке",
-  "mod.fullAdmin": "Полная админка",
-  "mod.roles": "Роли и права",
-  "mod.booking": "Бронирование и запись",
-  "mod.deposit": "Депозит / предоплата при записи",
-  "mod.quiz": "Квиз, тест или калькулятор",
-  "mod.newsletter": "Подписка на рассылку",
-  "mod.funnels": "Автоворонки и сегментация",
-  "mod.catalog": "Каталог и корзина (до 20)",
-  "mod.shopPayment": "Онлайн-оплата (iDEAL, карты)",
-  "mod.googleReviews": "Отзывы Google Maps",
-  "mod.googleReviews.blurb": "Главный сигнал доверия для локального бизнеса.",
-  "mod.instagram": "Лента Instagram",
-  "mod.instagram.blurb": "Сайт выглядит живым без ручных обновлений.",
-  "mod.businessProfile": "Часы и адрес из Google Business",
-  "mod.businessProfile.blurb":
-    "Обновляете в одном месте - на сайте меняется само.",
-  "mod.whatsappButton": "Кнопка чата WhatsApp",
-  "mod.whatsappButton.blurb":
-    "Самый привычный способ написать бизнесу в Нидерландах.",
-  "mod.leadAlerts": "Уведомления о заявках",
-  "mod.leadAlerts.blurb": "Telegram, email или Slack при новой заявке.",
-  "mod.calendarSync": "Синхронизация календаря",
-  "mod.reminders": "Напоминания о записи",
-  "mod.leadsToSheets": "Заявки в Google Sheets",
-  "mod.crm": "Интеграция CRM",
-  "mod.metaPixel": "Meta Pixel",
-  "mod.dashboard": "Простой дашборд метрик",
-  "mod.pricesFromSheets": "Цены из Google Sheets",
-  "mod.multiBranchMap": "Карта нескольких филиалов",
-  "mod.seoAdvanced": "Расширенное SEO",
-  "mod.seoLocal": "Локальное SEO",
-  "mod.training": "Обучение админке (1-2 часа)",
-
-  "unit.page": "за страницу",
-  "unit.language": "за язык",
-  "unit.each": "за штуку",
-  "unit.integration": "за интеграцию",
-
-  "line.base": "База",
-  "line.discount": "Скидка на модули (−10%)",
-
-  "step.plan.title": "План и смета",
-  "step.plan.subtitle": "Выберите подписку, проверьте итог и отправьте мне.",
-  "plan.essential": "Essential",
-  "plan.standard": "Standard",
-  "plan.active": "Active",
-  "plan.popular": "Чаще всего",
-  "plan.recommended": "Рекомендуем",
-  "plan.customize": "Настроить",
-  "plan.hosting": "База хостинга (€19/мес)",
-  "plan.hours.label": "Часы правок",
-  "plan.hours.0": "Без часов правок",
-  "plan.hours.1": "1 час / месяц",
-  "plan.hours.3": "3 часа / месяц",
-  "plan.hours.6": "6 часов / месяц",
-  "plan.report.label": "Отчёт по активности",
-  "plan.report.none": "Без отчёта",
-  "plan.report.basic": "Ежемесячный отчёт",
-  "plan.report.analysis": "Отчёт с разбором",
-  "plan.response.label": "Время реакции",
-  "plan.response.3days": "В течение 3 дней",
-  "plan.response.nextDay": "На следующий день",
-  "plan.response.sameDay": "В тот же день",
-
-  "result.summary": "Ваша смета",
-  "result.terms":
-    "Предоплата 50%, остаток при сдаче. 1 круг правок включён. Сроки: шаблон около 2 недель, с нуля 4-6 недель.",
-  "result.goalLabel": "Что главное должен сделать посетитель на сайте?",
-  "result.goalPlaceholder": "например: записаться, купить, прочитать о вас…",
-  "result.name": "Ваше имя",
-  "result.email": "Email",
-  "result.phone": "Телефон / WhatsApp",
-  "result.url": "Instagram или текущий сайт",
-  "result.notes": "Что ещё важно?",
-  "result.send": "Отправить эту смету",
-  "result.contactPlain": "Связаться без сметы",
-  "result.included": "Включено",
-  "result.addons": "Дополнения",
-  "result.buildTotal": "Итого разработка",
-  "result.subTotal": "Подписка в месяц",
-};
-
-// Fix remaining em-dash-like unicode in RU discount line
-ru["line.discount"] = "Скидка на модули (-10%)";
-ru["step.addons.subtitle"] =
-  "Отметьте только нужное. 5 и более опциональных модулей дают -10% на них.";
-
-export const dictionaries = { en, ru };
-
-export function translate(lang, key, vars = {}) {
-  const dict = dictionaries[lang] ?? dictionaries.en;
-  let text = dict[key] ?? dictionaries.en[key] ?? key;
+export function translate(_lang, key, vars = {}) {
+  let text = en[key] ?? key;
   for (const [k, v] of Object.entries(vars)) {
     text = text.replaceAll(`{${k}}`, String(v));
   }

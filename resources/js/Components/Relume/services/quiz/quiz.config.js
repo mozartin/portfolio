@@ -12,7 +12,6 @@ export const ADDON_DISCOUNT_RATE = 0.1;
 export const ADDON_DISCOUNT_THRESHOLD = 5;
 
 export const STORAGE_KEY = "services-quiz-state-v2";
-export const LANG_KEY = "services-quiz-lang";
 
 /** @typedef {'about'|'booking'|'shop'|'blog'|'quiz'|'company'} SiteType */
 

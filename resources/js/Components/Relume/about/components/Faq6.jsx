@@ -64,13 +64,16 @@ export function Faq6() {
   const shouldAnimate = m || isInView;
 
   return (
-    <section ref={ref} id="faq" className="relative overflow-hidden bg-mist px-[5%] py-16 text-plum md:py-24 lg:py-28">
+    <section
+      ref={ref}
+      id="faq"
+      className="relative overflow-hidden bg-cream px-[5%] py-16 text-plum md:py-24 lg:py-28"
+    >
       <div
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-multiply"
         aria-hidden
         style={{
-          background:
-            "radial-gradient(ellipse 45% 35% at 10% 20%, rgba(184, 164, 214, 0.22), transparent 60%)",
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
         }}
       />
       <div className="container relative z-10 grid grid-cols-1 gap-y-12 md:grid-cols-2 md:gap-x-12 lg:grid-cols-[.75fr,1fr] lg:gap-x-20">

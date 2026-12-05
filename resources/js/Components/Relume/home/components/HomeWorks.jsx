@@ -23,12 +23,12 @@ export function HomeWorks() {
       id="home-works"
       className="relative overflow-hidden bg-cream px-[5%] py-16 text-plum md:py-24 lg:py-28"
     >
+      {/* Soft paper grain */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-80"
+        className="pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-multiply"
         aria-hidden
         style={{
-          background:
-            "radial-gradient(ellipse 55% 40% at 15% 0%, rgba(245, 208, 58, 0.16), transparent 55%), radial-gradient(ellipse 40% 35% at 90% 80%, rgba(184, 164, 214, 0.14), transparent 55%)",
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
         }}
       />
 
@@ -43,7 +43,7 @@ export function HomeWorks() {
           <p className="mb-3 font-regular italic text-purple md:mb-4">
             Selected work
           </p>
-          <h2 className="mb-4 font-heading text-4xl font-bold md:text-5xl lg:text-6xl">
+          <h2 className="mb-3 font-heading text-3xl font-bold md:text-4xl lg:text-5xl">
             Projects in production
           </h2>
           <p className="font-regular text-plum/70 md:text-md">
@@ -71,7 +71,7 @@ export function HomeWorks() {
           }
         >
           <Button
-            variant="secondary-light"
+            variant="outline-purple"
             href="/showcase"
             iconRight={<RxChevronRight />}
           >

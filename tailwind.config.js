@@ -42,9 +42,22 @@ export default {
                     '0%': { transform: 'translateX(0)' },
                     '100%': { transform: 'translateX(-50%)' },
                 },
+                'btn-soft-float': {
+                    '0%, 100%': { transform: 'translateY(0)' },
+                    '50%': { transform: 'translateY(-2px)' },
+                },
+                'btn-arrow-nudge': {
+                    '0%, 100%': { transform: 'translateX(0) rotate(0deg)' },
+                    '40%': { transform: 'translateX(3px) rotate(8deg)' },
+                    '70%': { transform: 'translateX(1px) rotate(-2deg)' },
+                },
             },
             animation: {
                 'proof-marquee': 'proof-marquee 55s linear infinite',
+                'btn-soft-float':
+                    'btn-soft-float 3.6s ease-in-out infinite',
+                'btn-arrow-nudge':
+                    'btn-arrow-nudge 1.1s ease-in-out infinite',
             },
         },
     },

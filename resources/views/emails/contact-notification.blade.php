@@ -27,6 +27,13 @@
             <div class="value"><a href="mailto:{{ $email }}">{{ $email }}</a></div>
         </div>
 
+        @if (!empty($phone))
+        <div class="field">
+            <div class="label">Phone / WhatsApp</div>
+            <div class="value">{{ $phone }}</div>
+        </div>
+        @endif
+
         <div class="field">
             <div class="label">Message</div>
             <div class="message-box">{{ $contactMessage }}</div>

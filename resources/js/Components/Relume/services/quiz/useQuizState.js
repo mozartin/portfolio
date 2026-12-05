@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  LANG_KEY,
   STORAGE_KEY,
   createInitialState,
   planPresets,
@@ -32,38 +31,18 @@ function writeStorage(key, value) {
   }
 }
 
-function readLang() {
-  try {
-    return localStorage.getItem(LANG_KEY) || "en";
-  } catch {
-    return "en";
-  }
-}
-
 export function useQuizState() {
   const [state, setState] = useState(() => {
     if (typeof window === "undefined") return createInitialState();
     const saved = readStorage(STORAGE_KEY, null);
     return saved ? { ...createInitialState(), ...saved } : createInitialState();
   });
-  const [lang, setLangState] = useState(() =>
-    typeof window === "undefined" ? "en" : readLang()
-  );
   const [notice, setNotice] = useState(null);
   const [undoSnapshot, setUndoSnapshot] = useState(null);
 
   useEffect(() => {
     writeStorage(STORAGE_KEY, state);
   }, [state]);
-
-  const setLang = useCallback((next) => {
-    setLangState(next);
-    try {
-      localStorage.setItem(LANG_KEY, next);
-    } catch {
-      // ignore
-    }
-  }, []);
 
   const estimate = useMemo(() => computeEstimate(state), [state]);
 
@@ -189,8 +168,6 @@ export function useQuizState() {
 
   return {
     state,
-    lang,
-    setLang,
     estimate,
     notice,
     setStep,

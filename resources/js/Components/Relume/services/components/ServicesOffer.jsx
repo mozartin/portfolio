@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "../../Shared/Button";
+import { PaperGrain } from "../../Shared/PaperGrain";
 import { StudioRule, StudioRuleWide } from "../../Shared/StudioRule";
 import React, { useRef } from "react";
 import { BiCheck } from "react-icons/bi";
@@ -73,8 +74,9 @@ function BaseAndBundles() {
     <section
       ref={ref}
       id="services"
-      className="relative overflow-hidden bg-mist px-[5%] py-16 text-plum md:py-24 lg:py-28"
+      className="relative overflow-hidden bg-cream px-[5%] py-16 text-plum md:py-24 lg:py-28"
     >
+      <PaperGrain />
       <div className="container relative z-10">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <motion.div
@@ -160,8 +162,9 @@ function AddOnsGlance() {
     <section
       ref={ref}
       id="add-ons"
-      className="relative overflow-hidden bg-mist px-[5%] py-16 text-plum md:py-24"
+      className="relative overflow-hidden bg-cream px-[5%] py-16 text-plum md:py-24"
     >
+      <PaperGrain />
       <div className="container relative z-10">
         <motion.div
           className="mx-auto mb-12 max-w-lg text-center"

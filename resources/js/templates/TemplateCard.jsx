@@ -40,15 +40,15 @@ export default function TemplateCard({ template, stagger = 0 }) {
           delay: inView ? stagger + 0.08 : 0,
           ease: [0.16, 1, 0.3, 1],
         }}
-        className="flex items-center gap-2 border-b border-plum/10 bg-mist/60 px-3.5 py-2.5"
+        className="flex items-center gap-2 border-b border-plum/10 bg-mist/60 px-3 py-1.5"
       >
-        <div className="flex gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-red-400" />
-          <span className="h-2 w-2 rounded-full bg-yellow-400" />
-          <span className="h-2 w-2 rounded-full bg-green-400" />
+        <div className="flex gap-1">
+          <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
+          <span className="h-1.5 w-1.5 rounded-full bg-yellow-400" />
+          <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
         </div>
-        <div className="mx-2 flex-1">
-          <div className="rounded-[4px] border border-plum/10 bg-white px-2.5 py-0.5 text-center font-regular text-[11px] text-plum/50">
+        <div className="mx-1.5 flex-1">
+          <div className="rounded-[4px] border border-plum/10 bg-white px-2 py-0.5 text-center font-regular text-[10px] text-plum/50">
             /templates/{template.slug}
           </div>
         </div>
@@ -65,26 +65,26 @@ export default function TemplateCard({ template, stagger = 0 }) {
         <TemplatePreviewFrame
           template={template}
           touring={touring}
-          className="relative aspect-[16/10] overflow-hidden bg-plum/5"
+          className="relative aspect-[16/9] overflow-hidden bg-plum/5"
         />
       </motion.div>
 
       <motion.div
-        className="flex flex-1 flex-col px-5 pb-5 pt-4 md:px-6 md:pb-6 md:pt-5"
+        className="flex flex-1 flex-col px-4 pb-4 pt-3 md:px-5 md:pb-5 md:pt-3.5"
         initial={{ opacity: 0, y: 18 }}
         animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
         transition={bodyTransition(inView ? stagger : 0)}
       >
-        <p className="mb-1.5 font-regular text-xs italic text-purple md:text-sm">
+        <p className="mb-1 font-regular text-[11px] italic text-purple md:text-xs">
           Site template
         </p>
-        <h2 className="mb-2 font-heading text-2xl font-bold text-plum md:text-3xl">
+        <h2 className="mb-1.5 font-heading text-lg font-bold text-plum md:text-xl">
           {template.name}
         </h2>
-        <p className="mb-4 flex-1 font-regular text-sm leading-relaxed text-plum/70">
+        <p className="mb-3 line-clamp-3 flex-1 font-regular text-[13px] leading-snug text-plum/70">
           {template.blurb}
         </p>
-        <span className="font-regular text-sm font-semibold text-purple">
+        <span className="font-regular text-xs font-semibold text-purple md:text-sm">
           Open preview →
         </span>
       </motion.div>

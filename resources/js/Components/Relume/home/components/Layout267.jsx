@@ -2,41 +2,71 @@
 
 import { Button } from "../../Shared/Button";
 import { StudioRule } from "../../Shared/StudioRule";
+import { CropMark } from "../../Shared/StudioFrame";
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { useIsMobile } from "../../../../hooks/useIsMobile";
+import { cardTransition } from "../../Shared/cardMotion";
 
 const columns = [
   {
-    title: "End-to-end development",
-    text: "Concept → design → code → deploy.",
+    kicker: "Process",
+    title: "End-to-end",
+    accent: "development",
+    text: "Concept → design → code → deploy. One owner from first brief to live launch.",
+    offset: "md:mt-0",
   },
   {
-    title: "Modern stack",
-    text: "React, Laravel, Tailwind, Inertia, Docker - and I'm always learning new tools to improve performance, UX, and developer experience.",
+    kicker: "Tools",
+    title: "Modern",
+    accent: "stack",
+    text: "React, Laravel, Tailwind, Inertia, Docker — tools chosen for performance, UX and a clean developer experience.",
+    offset: "md:-mt-6 lg:-mt-8",
   },
   {
-    title: "Clean architecture",
-    text: "Readable code. Thoughtful UX. Maintainable systems.",
+    kicker: "Craft",
+    title: "Clean",
+    accent: "architecture",
+    text: "Readable code. Thoughtful UX. Systems clients can maintain as the business grows.",
+    offset: "md:mt-4",
   },
 ];
 
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.18, delayChildren: 0.3 },
-  },
-};
+function BringCard({ col, stagger }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, {
+    once: true,
+    amount: 0.2,
+    margin: "0px 0px -6% 0px",
+  });
 
-const colFade = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-};
+  return (
+    <motion.article
+      ref={ref}
+      initial={{ opacity: 0, y: 28 }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
+      whileHover={inView ? { y: -6 } : undefined}
+      transition={cardTransition(inView ? stagger : 0)}
+      className={`group relative flex h-full flex-col rounded-[14px] border border-plum/10 bg-white p-6 shadow-[0_12px_40px_-24px_rgba(15,10,26,0.35)] md:p-8 hover:shadow-[0_22px_50px_-22px_rgba(15,10,26,0.42)] ${col.offset}`}
+    >
+      <p className="mb-4 font-heading text-[10px] font-bold uppercase tracking-[0.22em] text-purple/70">
+        {col.kicker}
+      </p>
+
+      <h3 className="mb-3 font-heading text-xl font-bold leading-[1.15] md:text-2xl">
+        {col.title}
+        <br />
+        <span className="text-purple">{col.accent}</span>
+      </h3>
+
+      <StudioRule align="left" className="mb-4 shrink-0" />
+
+      <p className="mt-auto font-regular text-sm leading-relaxed text-plum/75 md:text-[0.95rem]">
+        {col.text}
+      </p>
+    </motion.article>
+  );
+}
 
 export function Layout267({ canAnimate = true, onAnimationComplete }) {
   const ref = useRef(null);
@@ -48,19 +78,23 @@ export function Layout267({ canAnimate = true, onAnimationComplete }) {
     <section
       ref={ref}
       id="approach"
-      className="relative overflow-hidden px-[5%] py-16 text-plum md:py-24 lg:py-28"
-      style={{
-        background:
-          "linear-gradient(180deg, #E8E1F0 0%, #F3F0F6 38%, #F3F0F6 100%)",
-      }}
+      className="relative overflow-hidden bg-cream px-[5%] py-16 text-plum md:py-24 lg:py-28"
     >
       <div
-        className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-lavender/20 blur-3xl"
+        className="pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-multiply"
         aria-hidden
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+        }}
       />
-      <div
-        className="pointer-events-none absolute -right-16 bottom-0 h-64 w-64 rounded-full bg-purple/10 blur-3xl"
-        aria-hidden
+
+      <CropMark
+        tone="plum"
+        className="left-[4%] top-[12%] hidden opacity-40 md:block"
+      />
+      <CropMark
+        tone="plum"
+        className="right-[4%] top-[12%] hidden rotate-90 opacity-40 md:block"
       />
 
       <motion.div
@@ -74,43 +108,31 @@ export function Layout267({ canAnimate = true, onAnimationComplete }) {
           }
         }}
       >
-        <div className="mx-auto mb-12 max-w-lg text-center md:mb-18 lg:mb-20">
+        <div className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
           <StudioRule className="mb-6" />
           <p className="mb-3 font-regular italic text-purple md:mb-4">
             What I bring
           </p>
+          <h2 className="font-heading text-3xl font-bold md:text-4xl lg:text-5xl">
+            Three things that
+            <br />
+            <span className="text-purple">shape every build</span>
+          </h2>
         </div>
-        <motion.div
-          className="grid grid-cols-1 items-start gap-y-12 md:grid-cols-3 md:gap-y-16"
-          variants={staggerContainer}
-          initial={m ? false : "hidden"}
-          animate={shouldAnimate ? "visible" : "hidden"}
-        >
+
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-5 md:grid-cols-3 md:gap-6 lg:gap-7">
           {columns.map((col, index) => (
-            <motion.div
-              key={col.title}
-              className={`w-full px-0 text-center md:px-8 lg:px-10 ${
-                index > 0
-                  ? "md:border-l md:border-plum/10"
-                  : ""
-              }`}
-              variants={m ? {} : colFade}
-            >
-              <p className="mb-3 font-heading text-sm font-bold tracking-[0.2em] text-purple/60">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mb-5 font-heading text-2xl font-bold md:mb-6 md:text-3xl md:leading-[1.3] lg:text-4xl">
-                {col.title}
-              </h3>
-              <p className="font-regular text-plum/75">{col.text}</p>
-            </motion.div>
+            <BringCard key={col.title} col={col} stagger={index * 0.12} />
           ))}
-        </motion.div>
+        </div>
+
         <motion.div
-          className="mt-12 flex flex-wrap justify-center gap-4 md:mt-18 lg:mt-20"
-          initial={m ? false : { y: 20 }}
-          animate={shouldAnimate ? { y: 0 } : { y: 20 }}
-          transition={m ? { duration: 0 } : { duration: 0.5, delay: 0.7, ease: "easeOut" }}
+          className="mt-14 flex flex-wrap justify-center gap-4 md:mt-18"
+          initial={m ? false : { opacity: 0, y: 20 }}
+          animate={shouldAnimate ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={
+            m ? { duration: 0 } : { duration: 0.5, delay: 0.35, ease: "easeOut" }
+          }
         >
           <Button variant="primary-light" href="/showcase">
             View Projects

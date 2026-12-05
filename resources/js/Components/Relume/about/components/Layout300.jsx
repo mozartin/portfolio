@@ -46,7 +46,7 @@ function StepCard({ step, index, stagger }) {
       animate={inView ? cardEnter.visible : cardEnter.hidden}
       whileHover={inView ? cardHover : undefined}
       transition={cardTransition(inView ? stagger : 0)}
-      className="group flex h-full flex-col rounded-[14px] border border-plum/10 bg-white p-6 shadow-[0_12px_40px_-24px_rgba(15,10,26,0.35)] will-change-transform md:p-7 hover:shadow-[0_22px_50px_-22px_rgba(15,10,26,0.42)]"
+      className="group flex h-full flex-col rounded-[14px] border border-plum/10 bg-white p-5 shadow-[0_12px_40px_-24px_rgba(15,10,26,0.35)] will-change-transform md:p-6 hover:shadow-[0_22px_50px_-22px_rgba(15,10,26,0.42)]"
     >
       <div className="mb-5 flex items-center justify-between gap-3">
         <span className="font-heading text-sm font-bold tracking-[0.2em] text-purple/65">
@@ -57,10 +57,10 @@ function StepCard({ step, index, stagger }) {
           aria-hidden
         />
       </div>
-      <h3 className="mb-3 font-heading text-xl font-bold md:text-2xl">
+      <h3 className="mb-2 font-heading text-lg font-bold md:text-xl">
         {step.title}
       </h3>
-      <p className="font-regular text-sm leading-relaxed text-plum/70 md:text-[0.95rem]">
+      <p className="font-regular text-[13px] leading-snug text-plum/70">
         {step.text}
       </p>
     </motion.article>
@@ -79,15 +79,6 @@ export function Layout300() {
       id="skills"
       className="relative overflow-hidden bg-mist px-[5%] py-16 text-plum md:py-24 lg:py-28"
     >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-70"
-        aria-hidden
-        style={{
-          background:
-            "radial-gradient(ellipse 50% 40% at 80% 0%, rgba(184, 164, 214, 0.28), transparent 55%)",
-        }}
-      />
-
       <div className="container relative z-10">
         <motion.div
           className="mx-auto mb-10 w-full max-w-2xl md:mb-14 lg:mb-16"
@@ -96,7 +87,7 @@ export function Layout300() {
           transition={m ? { duration: 0 } : { duration: 0.7, ease: "easeOut" }}
         >
           <StudioRule className="mb-6" />
-          <h2 className="mb-4 text-center font-heading text-5xl font-bold md:mb-5 md:text-7xl lg:text-8xl">
+          <h2 className="mb-3 text-center font-heading text-3xl font-bold md:mb-4 md:text-4xl lg:text-5xl">
             How I work
           </h2>
           <p className="text-center font-regular text-plum/70 md:text-md">
